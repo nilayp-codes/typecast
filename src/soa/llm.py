@@ -42,6 +42,11 @@ OPENROUTER_PREFIX = "openrouter/"
 # require_parameters it only routes to providers that support every parameter in the request (here: response_format),
 # so schema mode is never quietly downgraded to plain text. https://openrouter.ai/docs/features/provider-routing
 OPENROUTER_REQUIRE_PARAMETERS: dict[str, object] = {"provider": {"require_parameters": True}}
+# OpenRouter's unified `reasoning` parameter. Effort "none" switches thinking off on models where it is optional
+# (Claude Haiku 5.5: reasoning.mandatory is false, supported_efforts include "none", default "medium"). Probed
+# 2026-12-01 on the jd_001 prompt: 0 reasoning tokens in plain and in schema mode (with require_parameters), where the
+# default sent 456 reasoning tokens of 642. https://openrouter.ai/docs/use-cases/reasoning-tokens
+OPENROUTER_REASONING_OFF: dict[str, object] = {"reasoning": {"effort": "none"}}
 SCHEMA_REJECTION_MARKERS = ("response_format", "json_schema", "unsupported")
 # With require_parameters and no provider able to serve the request, OpenRouter answers 404 with a message such as
 # "No endpoints found that can handle the requested parameters". The wording is not documented, so a 404 counts as
@@ -63,6 +68,8 @@ class Message(BaseModel):
 
 
 CostSource = Literal["provider", "estimate", "none"]
+# The reasoning setting sent with a request: "off" = thinking switched off; None = nothing sent (the provider's default).
+Reasoning = Literal["off"]
 
 
 class LLMResponse(BaseModel):
@@ -85,6 +92,8 @@ class LLMResponse(BaseModel):
     model: str
     temperature: float | None = None  # the temperature SENT with the request; None = not sent (provider default)
     provider: str | None = None  # the upstream provider OpenRouter routed to (response field `provider`); None = not reported
+    reasoning: Reasoning | None = None  # the reasoning setting SENT; None = nothing sent (provider default)
+    reasoning_tokens: int | None = None  # usage.completion_tokens_details.reasoning_tokens; None = usage did not give it
 
     @model_validator(mode="after")
     def cost_known_matches_source(self) -> Self:
@@ -115,17 +124,21 @@ def call(
     model: str,
     response_model: type[BaseModel] | None = None,
     temperature: float | None = None,
+    reasoning: Reasoning | None = None,
 ) -> LLMResponse:
     """Send messages to `model` and return text, token counts, cost and latency.
 
     With `response_model`, the provider's schema mode is requested, built from `response_model.model_json_schema()`
     (native mode, eval setups C and D). A provider that rejects it raises a non-retryable LLMAPIError.
     `temperature` is sent only when given (None = the provider's default) and is recorded in the response.
+    `reasoning="off"` (OpenRouter models only, else ValueError) switches thinking off; None sends nothing.
     """
+    check_reasoning(model, reasoning)
     started = time.perf_counter()
     extra: dict[str, object] = {}
-    if response_model and model.startswith(OPENROUTER_PREFIX):
-        extra["extra_body"] = OPENROUTER_REQUIRE_PARAMETERS
+    body = _openrouter_body(model, response_model, reasoning)
+    if body:
+        extra["extra_body"] = body
     if temperature is not None:
         extra["temperature"] = temperature
     try:
@@ -138,7 +151,24 @@ def call(
     except APIError as exc:
         raise _to_api_error(exc, model, schema_mode=response_model is not None) from exc
     latency_ms = round((time.perf_counter() - started) * 1000)
-    return _build_response(raw, model, latency_ms, temperature)
+    return _build_response(raw, model, latency_ms, temperature, reasoning)
+
+
+def check_reasoning(model: str, reasoning: Reasoning | None) -> None:
+    """ValueError if a reasoning setting is asked for on a model it is not wired for (only `openrouter/` models)."""
+    if reasoning is not None and not model.startswith(OPENROUTER_PREFIX):
+        raise ValueError(f"reasoning control is only supported for {OPENROUTER_PREFIX} models, not {model!r}")
+
+
+def _openrouter_body(model: str, response_model: type[BaseModel] | None, reasoning: Reasoning | None) -> dict[str, object]:
+    """The OpenRouter `extra_body`: `provider` (require_parameters, schema mode) and `reasoning`, merged, never replacing."""
+    body: dict[str, object] = {}
+    if model.startswith(OPENROUTER_PREFIX):
+        if response_model:
+            body.update(OPENROUTER_REQUIRE_PARAMETERS)
+        if reasoning == "off":
+            body.update(OPENROUTER_REASONING_OFF)
+    return body
 
 
 def _schema_format(response_model: type[BaseModel]) -> dict[str, object]:
@@ -189,7 +219,15 @@ def _routed_provider(raw: litellm.ModelResponse) -> str | None:
     return provider if isinstance(provider, str) and provider else None
 
 
-def _build_response(raw: object, model: str, latency_ms: int, temperature: float | None = None) -> LLMResponse:
+def _reasoning_tokens(usage: object) -> int | None:
+    """`usage.completion_tokens_details.reasoning_tokens` when the provider reported it, else None (not 0)."""
+    value = getattr(getattr(usage, "completion_tokens_details", None), "reasoning_tokens", None)
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+def _build_response(
+    raw: object, model: str, latency_ms: int, temperature: float | None = None, reasoning: Reasoning | None = None
+) -> LLMResponse:
     if not isinstance(raw, litellm.ModelResponse):
         raise TypeError(f"expected a non-streaming ModelResponse, got {type(raw).__name__}")
     choice = raw.choices[0]
@@ -210,6 +248,8 @@ def _build_response(raw: object, model: str, latency_ms: int, temperature: float
         model=model,
         temperature=temperature,
         provider=_routed_provider(raw),
+        reasoning=reasoning,
+        reasoning_tokens=_reasoning_tokens(usage),
     )
 
 

@@ -7,7 +7,7 @@ from typing import Literal, Self
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
-from soa.llm import CostSource
+from soa.llm import CostSource, Reasoning
 
 DEFAULT_LOG_PATH = "logs/attempts.jsonl"
 API_ERROR_TYPE = "APIError"  # error_type of a line for a failed provider call; not a validation attempt
@@ -43,6 +43,8 @@ class AttemptLog(BaseModel):
     cost_source: CostSource | None = None  # None only on lines written before the source was recorded
     temperature: float | None = None  # sent with the request; None = not sent (provider default) or an older line
     provider: str | None = None  # upstream provider OpenRouter routed to; None = not reported or an older line
+    reasoning: Reasoning | None = None  # "off" = thinking switched off in the request; None = nothing sent or an older line
+    reasoning_tokens: int | None = None  # from usage when the provider gives it; None = not given (never 0 by default)
     ts: AwareDatetime = Field(default_factory=lambda: datetime.now(UTC))
 
     @model_validator(mode="after")

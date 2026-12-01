@@ -163,6 +163,19 @@ Both toggles are plain arguments, so the eval runs the same code path four ways:
   provider qualifies OpenRouter returns an error instead of a degraded answer; its exact status for that case is
   not in the docs and is unverified (a 404 whose message mentions "no endpoints" or "provider" is read as
   "unsupported", see above).
+- **Optional reasoning control (2026-12-01):** `llm.call(..., reasoning: Literal["off"] | None = None)`. `None` (the
+  default) sends nothing, so the Qwen runs behave exactly as before. `"off"` sends
+  `extra_body["reasoning"] = {"effort": "none"}` (OpenRouter's unified `reasoning` parameter), merged with the
+  `provider` block above, never replacing it; it is only valid for `openrouter/...` models (`check_reasoning` raises
+  `ValueError` otherwise, before any call). Why: Claude Haiku 5.5 reasons by default on OpenRouter (`reasoning.mandatory`
+  false, default effort medium; a real jd_001 call spent 456 of 642 completion tokens on reasoning), which would make
+  it a thinking model against the non-thinking Qwen runs. Probed with `effort: none` and with `enabled: false`, in plain
+  and schema mode with `require_parameters`: 0 reasoning tokens in all four. `agent.py` passes `reasoning` down
+  (`extract` -> `attempt_with_backoff` -> `attempt_once`) and only adds the keyword to the `llm.call` call when it is
+  set. `LLMResponse` and `AttemptLog` carry `reasoning` (the setting sent, `None` = nothing sent) and
+  `reasoning_tokens` (`usage.completion_tokens_details.reasoning_tokens`; `None` when the provider's usage does not give
+  it, never a default 0). CLI: `--reasoning off|default` on `soa eval` and `soa extract` (default `default` = send
+  nothing).
 - **Provider schema subsets:** provider strict-schema modes support only a subset of JSON Schema. If a constraint
   must be dropped for the provider, record which ones in `results/` and still validate the output with our full
   Pydantic model. Dropped constraints are reported as a finding in the README.
@@ -221,7 +234,10 @@ doc invalid and the run continues; a doc whose calls all fail at the API level i
   not-supported run, and for accuracy when there are no usable labels.
 - **Run settings:** `temperature` (the value sent, `None` = none sent, so the provider's default) and `providers`
   (model responses per upstream provider OpenRouter routed to, from the response's `provider` field; `(not reported)`
-  where absent) come from the log lines of the run.
+  where absent) come from the log lines of the run. So does `reasoning` (`"off"` when every model response of the run
+  was sent with thinking off, else `None`: nothing sent, mixed, or a report from before the field existed). `summary.md`
+  has no settings columns, so a run made with `--reasoning off` says ` (reasoning off)` in its model cell; rows of
+  default-settings runs are unchanged. `--resume` refuses a run made with a different `--reasoning` setting.
 - **Output:** `write_results(report)` saves `results/<date>_<model-slug>_<setup>.json` (the whole `EvalReport`,
   including every doc's raw and normalized posting, so a run can be re-scored without API calls; a name already taken
   gets `_2`, `_3`..., nothing is overwritten) and appends one row to `results/summary.md`:

@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from soa import llm
 from typecast_mcp.errors import format_retry_feedback, format_validation_errors
 from soa.errors import redact_keys
-from soa.llm import LLMAPIError, LLMResponse, Message
+from soa.llm import LLMAPIError, LLMResponse, Message, Reasoning
 from soa.logger import API_ERROR_TYPE, AttemptLog, Setup, append_log, default_log_path
 from typecast_mcp.schemas import JobPosting
 from soa.tools import Disagreement, PostprocessResult, postprocess
@@ -169,9 +169,17 @@ def attempt_once(
     attempt: int,
     log_path: Path | None,
     setup: Setup | None = None,
+    reasoning: Reasoning | None = None,
 ) -> AttemptResult:
-    """One LLM call on `messages`, one validation, one log line. `json_mode` = native schema mode (JobPosting)."""
-    response = llm.call(messages, model, response_model=JobPosting if json_mode else None)
+    """One LLM call on `messages`, one validation, one log line. `json_mode` = native schema mode (JobPosting).
+
+    `reasoning` is passed to llm.call only when set, so the default path calls it exactly as before.
+    """
+    response_model = JobPosting if json_mode else None
+    if reasoning is None:
+        response = llm.call(messages, model, response_model=response_model)
+    else:
+        response = llm.call(messages, model, response_model=response_model, reasoning=reasoning)
     result = _validate(response, doc_id)
     entry = _to_log(result, run_id=run_id, doc_id=doc_id, attempt=attempt, model=model, setup=setup, json_mode=json_mode)
     append_log(entry, log_path or default_log_path())
@@ -188,6 +196,7 @@ def attempt_with_backoff(
     attempt: int,
     log_path: Path | None,
     setup: Setup | None = None,
+    reasoning: Reasoning | None = None,
 ) -> tuple[AttemptResult, int]:
     """attempt_once, re-sending after a retryable LLMAPIError with exponential backoff (max API_MAX_RETRIES).
 
@@ -199,7 +208,8 @@ def attempt_with_backoff(
         started = time.perf_counter()
         try:
             result = attempt_once(
-                messages, model, doc_id, run_id, json_mode=json_mode, attempt=attempt, log_path=log_path, setup=setup
+                messages, model, doc_id, run_id, json_mode=json_mode, attempt=attempt, log_path=log_path, setup=setup,
+                reasoning=reasoning,
             )
             return result, retries
         except LLMAPIError as exc:
@@ -267,12 +277,14 @@ def extract(
     log_path: Path | None = None,
     normalize: bool = True,
     setup: Setup | None = None,
+    reasoning: Reasoning | None = None,
 ) -> ExtractionResult:
     """Extract a JobPosting, feeding validation errors back to the model for up to `max_attempts` attempts.
 
     With `normalize` (default), the validated posting is then post-processed by the deterministic tools
     (tools.postprocess); the model's own output stays available as `raw_posting`. `setup` only labels the log
-    lines (eval runs); it does not change what is sent.
+    lines (eval runs); it does not change what is sent. `reasoning="off"` switches thinking off on every attempt
+    (OpenRouter models); None sends nothing.
     """
     if max_attempts < 1:
         raise ValueError(f"max_attempts must be >= 1, got {max_attempts}")
@@ -282,7 +294,8 @@ def extract(
     api_retries = 0
     for attempt in range(1, max_attempts + 1):
         result, retries = attempt_with_backoff(
-            messages, model, doc_id, run_id, json_mode=json_mode, attempt=attempt, log_path=log_path, setup=setup
+            messages, model, doc_id, run_id, json_mode=json_mode, attempt=attempt, log_path=log_path, setup=setup,
+            reasoning=reasoning,
         )
         results.append(result)
         api_retries += retries
@@ -378,4 +391,6 @@ def _to_log(
         cost_source=resp.cost_source,
         temperature=resp.temperature,
         provider=resp.provider,
+        reasoning=resp.reasoning,
+        reasoning_tokens=resp.reasoning_tokens,
     )

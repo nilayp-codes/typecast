@@ -20,7 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 
 from soa.agent import DEFAULT_MAX_ATTEMPTS, ExtractionFailed, extract
 from soa.errors import redact_keys
-from soa.llm import LLMAPIError
+from soa.llm import LLMAPIError, Reasoning, check_reasoning
 from soa.logger import API_ERROR_TYPE, AttemptLog, Setup, default_log_path, read_log
 from typecast_mcp.schemas import JobPosting
 from soa.stats import bootstrap_interval, wilson_interval
@@ -185,6 +185,8 @@ class EvalReport(StrictModel):
     intervals: Intervals | None = None  # 95% intervals; None for a not-supported run or a report from before they existed
     temperature: float | None = None  # sent with every request; None = not sent (provider default) or mixed
     providers: dict[str, int] = Field(default_factory=dict)  # upstream provider -> model responses; "(not reported)"
+    # "off" = thinking was switched off on every request; None = nothing sent (provider default), mixed, or an older report
+    reasoning: Reasoning | None = None
     docs: list[DocRun]
 
 
@@ -251,6 +253,12 @@ def routing_stats(docs: list[DocRun], logs: list[AttemptLog]) -> tuple[float | N
     temperatures = {x.temperature for x in responses}
     providers = Counter(x.provider or "(not reported)" for x in responses)
     return (temperatures.pop() if len(temperatures) == 1 else None), _most_frequent_first(providers)
+
+
+def reasoning_sent(docs: list[DocRun], logs: list[AttemptLog]) -> Reasoning | None:
+    """The reasoning setting every model response of these docs' runs carried, else None (nothing sent, or mixed)."""
+    settings = {x.reasoning for lines in _lines_by_run(docs, logs).values() for x in _responses(lines)}
+    return settings.pop() if len(settings) == 1 else None
 
 
 def first_error_loc(error: str) -> str:
@@ -488,7 +496,7 @@ def build_report(
         failures=failure_breakdown(docs, logs),
         constraint_violations=constraint_violations(docs, logs) if json_mode and not not_supported else None,
         intervals=None if not_supported else build_intervals(v, docs, labels),
-        temperature=temperature, providers=providers,
+        temperature=temperature, providers=providers, reasoning=reasoning_sent(docs, logs),
         docs=docs,
     )
 
@@ -565,14 +573,16 @@ def finished_doc(path: Path, setup: Setup, max_attempts: int, eval_id: str, logs
 
 
 def run_one(
-    path: Path, model: str, setup: Setup, max_attempts: int, json_mode: bool, run_id: str, log_path: Path
+    path: Path, model: str, setup: Setup, max_attempts: int, json_mode: bool, run_id: str, log_path: Path,
+    reasoning: Reasoning | None = None,
 ) -> DocRun:
     """extract() on one document under `run_id`. ExtractionFailed and API errors become a DocRun, not a raise."""
     doc_id = path.stem
     text = path.read_text(encoding="utf-8-sig")
     try:
         result = extract(
-            text, model, max_attempts, json_mode, doc_id=doc_id, run_id=run_id, log_path=log_path, setup=setup
+            text, model, max_attempts, json_mode, doc_id=doc_id, run_id=run_id, log_path=log_path, setup=setup,
+            reasoning=reasoning,
         )
     except ExtractionFailed:
         return DocRun(doc_id=doc_id, run_id=run_id, status="invalid")
@@ -587,7 +597,7 @@ def run_one(
 
 def _run_docs(
     paths: list[Path], model: str, setup: Setup, attempts: int, json_mode: bool, eval_id: str, log: Path,
-    pause: float, resume: bool,
+    pause: float, resume: bool, reasoning: Reasoning | None = None,
 ) -> tuple[list[DocRun], bool]:
     """(DocRuns, stopped): finished docs rebuilt from the log on resume, the rest run with `pause` between them.
 
@@ -606,7 +616,7 @@ def _run_docs(
                 time.sleep(pause)
             called = True
             run_id = next_run_id(earlier, base_run_id(setup, eval_id, path.stem))
-            done = run_one(path, model, setup, attempts, json_mode, run_id, log)
+            done = run_one(path, model, setup, attempts, json_mode, run_id, log, reasoning)
         docs.append(done)
     return docs, False
 
@@ -633,8 +643,11 @@ def run_eval(
     pause: float = 0.0,
     eval_id: str | None = None,
     resume: bool = False,
+    reasoning: Reasoning | None = None,
 ) -> EvalReport:
     """Run `setup` on every document (up to `limit`) and score it. REAL model calls unless llm.call is mocked.
+
+    `reasoning="off"` switches thinking off on every call (OpenRouter models; ValueError before any call otherwise).
 
     Each document gets its own run_id (`eval-<setup>-<eval_id>-<doc>`); ExtractionFailed is counted as an invalid
     document and the run continues. A document whose calls all fail at the API level is counted as `api_error`.
@@ -643,11 +656,12 @@ def run_eval(
     rebuilt from it without a model call; the rest, including docs that only had API errors, run again under a new
     run_id (`-r2`, ...), and the report covers all of them.
     """
+    check_reasoning(model, reasoning)
     paths = list_jds(data_dir, limit)
     attempts, json_mode = setup_args(setup, max_attempts)
     log = log_path or default_log_path()
     eval_id = eval_id or new_eval_id()
-    docs, stopped = _run_docs(paths, model, setup, attempts, json_mode, eval_id, log, pause, resume)
+    docs, stopped = _run_docs(paths, model, setup, attempts, json_mode, eval_id, log, pause, resume, reasoning)
     return build_report(
         model=model, setup=setup, max_attempts=attempts, docs=docs, logs=read_log(log), labels=load_labels(labels_dir),
         run_date=run_date or date.today().isoformat(), eval_id=eval_id, stopped_unsupported=stopped,
@@ -658,6 +672,9 @@ def run_eval(
 
 RESULTS_DIR = Path("results")
 SUMMARY_FILE = "summary.md"
+# summary.md has no temperature or settings column (those are in the report JSON); a run made with thinking off says
+# so in its model cell, so the table is never read as a default-settings run. Default-settings rows are unchanged.
+REASONING_OFF_NOTE = " (reasoning off)"
 SUMMARY_HEADER = (
     "| model | setup | n | first-try | final | avg calls | field acc (norm) | coverage | e2e acc (norm) | cost |\n"
     "|---|---|---|---|---|---|---|---|---|---|\n"
@@ -682,8 +699,9 @@ def summary_row(report: EvalReport) -> str:
     """One markdown table row for summary.md. `n` shows the scored count when some docs got no model response."""
     n = str(report.n) if report.n_scored == report.n else f"{report.n} ({report.n_scored} scored)"
     model = report.model.replace("|", "\\|")
+    label = model + REASONING_OFF_NOTE if report.reasoning == "off" else model  # how the run was made, in the model cell
     if report.not_supported:  # no numbers at all, not even zeros
-        cells = [model, report.setup, n, f"not supported by {model}", "-", "-", "-", "-", "-", "-"]
+        cells = [label, report.setup, n, f"not supported by {model}", "-", "-", "-", "-", "-", "-"]
         return "| " + " | ".join(cells) + " |\n"
     accuracy = report.accuracy_normalized.overall if report.accuracy_normalized else None
     e2e = report.end_to_end_normalized.overall if report.end_to_end_normalized else None
@@ -693,7 +711,7 @@ def summary_row(report: EvalReport) -> str:
         cost = "~" + cost  # a list-price estimate, not the provider's figure
     ci = report.intervals or Intervals(first_try=None, final=None, field_accuracy=None, end_to_end=None)
     cells = [
-        model, report.setup, n, _fmt_pct(report.first_try_valid_pct, ci.first_try),
+        label, report.setup, n, _fmt_pct(report.first_try_valid_pct, ci.first_try),
         _fmt_pct(report.final_valid_pct, ci.final), calls, _fmt_pct(accuracy, ci.field_accuracy),
         _fmt_pct(report.coverage_pct), _fmt_pct(e2e, ci.end_to_end), cost,
     ]
@@ -786,14 +804,16 @@ def setup_label(setup: Setup) -> str:
     return f"setup {setup} (retry {'on' if attempts > 1 else 'off'}, native {'on' if native else 'off'})"
 
 
-def check_resume(eval_id: str, model: str, log_path: Path) -> None:
-    """Raise ValueError unless the log holds lines of eval run `eval_id`, all made with `model`."""
+def check_resume(eval_id: str, model: str, log_path: Path, reasoning: Reasoning | None = None) -> None:
+    """Raise ValueError unless the log holds lines of eval run `eval_id`, all made with `model` and `reasoning`."""
     mine = [x for x in read_log(log_path) if re.match(rf"eval-[ABCD]-{re.escape(eval_id)}-", x.run_id)]
     if not mine:
         raise ValueError(f"no eval run with id {eval_id!r} in {log_path}")
     others = sorted({x.model for x in mine} - {model})
     if others:
         raise ValueError(f"eval run {eval_id} was made with {', '.join(others)}, not {model}")
+    if {x.reasoning for x in mine if x.error_type != API_ERROR_TYPE} - {reasoning}:
+        raise ValueError(f"eval run {eval_id} was made with a different --reasoning setting than {reasoning or 'default'!r}")
 
 
 class EvalPlan(StrictModel):
@@ -809,6 +829,7 @@ class EvalPlan(StrictModel):
     max_attempts: int = DEFAULT_MAX_ATTEMPTS
     pause: float = 0.0
     resume: str | None = None
+    reasoning: Reasoning | None = None
 
     def call_range(self) -> tuple[int, int]:
         """(fewest, most) model calls: every doc valid at once vs every doc using all its attempts.
@@ -832,6 +853,8 @@ class EvalPlan(StrictModel):
         ]
         lines += [f"{setup_label(s)}: {self.n_docs} to {self.n_docs * setup_args(s, self.max_attempts)[0]} calls"
                   for s in self.setups]
+        if self.reasoning == "off":
+            lines.append('reasoning: off (sends reasoning {"effort": "none"})')
         if self.pause > 0:
             lines.append(f"pause between documents: {self.pause:g} s")
         if self.resume:
@@ -853,14 +876,17 @@ def plan_eval(
     *,
     pause: float = 0.0,
     resume: str | None = None,
+    reasoning: Reasoning | None = None,
 ) -> EvalPlan:
-    """Count the documents and label files. Raises FileNotFoundError if the folder is missing or has no .txt files."""
+    """Count the documents and label files. Raises FileNotFoundError if the folder is missing or has no .txt files,
+    ValueError if `reasoning` is set for a model it is not supported on."""
+    check_reasoning(model, reasoning)
     n_docs = len(list_jds(data_dir, limit))
     labels = labels_dir or labels_dir_for(data_dir)
     n_labels = len(list(labels.glob("*.json"))) if labels.is_dir() else 0
     return EvalPlan(
         model=model, setups=setups, data_dir=data_dir, labels_dir=labels, limit=limit, n_docs=n_docs,
-        n_labels=n_labels, pause=pause, resume=resume,
+        n_labels=n_labels, pause=pause, resume=resume, reasoning=reasoning,
     )
 
 

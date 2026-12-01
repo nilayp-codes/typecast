@@ -25,7 +25,7 @@ from soa.agent import (
     extract,
 )
 from soa.errors import redact_keys
-from soa.llm import LLMAPIError
+from soa.llm import LLMAPIError, Reasoning, check_reasoning
 from soa.logger import default_log_path
 from soa.tools import Disagreement, ToolResponseError
 
@@ -180,6 +180,26 @@ def report_failure(exc: ExtractionFailed, g: Glyphs) -> None:
 FileArg = Annotated[Path, typer.Argument(help="Job description text file (UTF-8).")]
 ModelOpt = Annotated[str | None, typer.Option("--model", help="LiteLLM model string. Default: SOA_MODEL_PRIMARY.")]
 JsonModeOpt = Annotated[bool, typer.Option("--json-mode", help="Use the provider's JSON-schema mode (built from JobPosting).")]
+ReasoningOpt = Annotated[
+    str,
+    typer.Option(
+        "--reasoning",
+        help="off = switch the model's thinking off (openrouter/ models only); default = send nothing.",
+    ),
+]
+
+
+def resolve_reasoning(value: str, model: str) -> Reasoning | None:
+    """`--reasoning off|default` -> "off" | None. Anything else, or "off" on a model it is not wired for, exits 2."""
+    key = value.strip().lower()
+    if key not in ("off", "default"):
+        fail(f"--reasoning must be 'off' or 'default', got {value!r}")
+    setting: Reasoning | None = "off" if key == "off" else None
+    try:
+        check_reasoning(model, setting)
+    except ValueError as exc:
+        fail(str(exc))
+    return setting
 
 
 @app.command("extract")
@@ -193,15 +213,19 @@ def extract_cmd(
     max_attempts: Annotated[
         int | None, typer.Option("--max-attempts", min=1, help="Default: SOA_MAX_ATTEMPTS, else 3.")
     ] = None,
+    reasoning: ReasoningOpt = "default",
 ) -> None:
     """Extract one job description into validated JSON."""
     load_env()
     glyphs = pick_glyphs()
     chosen = resolve_model(model)
     allowed = resolve_max_attempts(max_attempts)
+    thinking = resolve_reasoning(reasoning, chosen)
     text = read_input(file)
     try:
-        result = extract(text, chosen, allowed, json_mode, doc_id=file.stem, normalize=not no_normalize)
+        result = extract(
+            text, chosen, allowed, json_mode, doc_id=file.stem, normalize=not no_normalize, reasoning=thinking
+        )
     except ExtractionFailed as exc:
         report_failure(exc, glyphs)
         raise typer.Exit(EXIT_FAILED) from exc
@@ -262,7 +286,7 @@ def run_plan(plan: soa_eval.EvalPlan, results_dir: Path, eval_id: str) -> None:
         try:
             report = soa_eval.run_eval(
                 plan.model, setup, plan.data_dir, plan.labels_dir, plan.limit,
-                pause=plan.pause, eval_id=eval_id, resume=plan.resume is not None,
+                pause=plan.pause, eval_id=eval_id, resume=plan.resume is not None, reasoning=plan.reasoning,
             )
         except ToolResponseError as exc:
             fail(f"post-processing failed (a bug in the tools): {exc}", EXIT_FAILED)
@@ -289,17 +313,20 @@ def eval_cmd(
     yes: Annotated[bool, typer.Option("--yes", help="Do not ask for confirmation before making model calls.")] = False,
     pause: PauseOpt = None,
     resume: ResumeOpt = None,
+    reasoning: ReasoningOpt = "default",
 ) -> None:
     """Run one or all eval setups over a folder of job descriptions. Makes REAL model calls."""
     load_env()
     pick_glyphs()
     chosen = resolve_model(model)
     seconds = resolve_pause(pause)
+    thinking = resolve_reasoning(reasoning, chosen)
     try:
         if resume:
-            soa_eval.check_resume(resume, chosen, default_log_path())
+            soa_eval.check_resume(resume, chosen, default_log_path(), thinking)
         plan = soa_eval.plan_eval(
-            chosen, soa_eval.parse_setups(setup), data_dir, labels_dir, limit, pause=seconds, resume=resume
+            chosen, soa_eval.parse_setups(setup), data_dir, labels_dir, limit,
+            pause=seconds, resume=resume, reasoning=thinking,
         )
     except (ValueError, FileNotFoundError) as exc:
         fail(str(exc))

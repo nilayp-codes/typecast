@@ -45,9 +45,10 @@ def test_append_writes_one_json_line(tmp_path: Path) -> None:
     assert set(row) == {
         "run_id", "doc_id", "attempt", "model", "setup", "json_mode", "ok", "error_type", "error", "raw_output",
         "latency_ms", "prompt_tokens", "completion_tokens", "cost_usd", "cost_known", "cost_source", "temperature",
-        "provider", "ts",
+        "provider", "reasoning", "reasoning_tokens", "ts",
     }
     assert row["temperature"] is None and row["provider"] is None  # not sent / not reported
+    assert row["reasoning"] is None and row["reasoning_tokens"] is None  # nothing sent / usage gave none (not 0)
     assert (row["setup"], row["json_mode"]) == (None, False)  # non-eval run, plain prompt
 
 

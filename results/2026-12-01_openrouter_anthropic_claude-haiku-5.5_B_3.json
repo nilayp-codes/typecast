@@ -1,0 +1,4272 @@
+{
+  "model": "openrouter/anthropic/claude-haiku-5.5",
+  "setup": "B",
+  "json_mode": false,
+  "max_attempts": 3,
+  "run_date": "2026-12-01",
+  "eval_id": "86ab75",
+  "n": 30,
+  "n_scored": 30,
+  "n_api_failed": 0,
+  "n_unsupported": 0,
+  "not_supported": false,
+  "first_try_valid_pct": 80.0,
+  "final_valid_pct": 93.33333333333333,
+  "avg_calls": 1.3,
+  "total_cost_usd": 0.0220049,
+  "cost_source": "provider",
+  "avg_latency_ms": 2737.9666666666667,
+  "api_error_count": 0,
+  "disagreement_count": 0,
+  "n_labelled": 20,
+  "n_labelled_with_output": 18,
+  "coverage_pct": 90.0,
+  "labels_skipped": [],
+  "accuracy_raw": {
+    "n": 18,
+    "title": 88.88888888888889,
+    "company": 100.0,
+    "seniority": 88.88888888888889,
+    "mode": 83.33333333333333,
+    "salary_mentioned": 100.0,
+    "min_years_experience": 77.77777777777777,
+    "city": 88.88888888888889,
+    "country": 77.77777777777777,
+    "skills_precision": 76.13168724279835,
+    "skills_recall": 73.70517928286853,
+    "skills_f1": 74.89878542510121,
+    "overall": 86.71714899785076
+  },
+  "accuracy_normalized": {
+    "n": 18,
+    "title": 88.88888888888889,
+    "company": 100.0,
+    "seniority": 88.88888888888889,
+    "mode": 83.33333333333333,
+    "salary_mentioned": 100.0,
+    "min_years_experience": 77.77777777777777,
+    "city": 88.88888888888889,
+    "country": 77.77777777777777,
+    "skills_precision": 80.65843621399176,
+    "skills_recall": 78.08764940239044,
+    "skills_f1": 79.35222672064778,
+    "overall": 87.21197580846703
+  },
+  "end_to_end_raw": {
+    "n": 20,
+    "title": 80.0,
+    "company": 90.0,
+    "seniority": 80.0,
+    "mode": 75.0,
+    "salary_mentioned": 90.0,
+    "min_years_experience": 70.0,
+    "city": 80.0,
+    "country": 70.0,
+    "skills_precision": 76.13168724279835,
+    "skills_recall": 59.48553054662379,
+    "skills_f1": 66.7870036101083,
+    "overall": 77.97633373445647
+  },
+  "end_to_end_normalized": {
+    "n": 20,
+    "title": 80.0,
+    "company": 90.0,
+    "seniority": 80.0,
+    "mode": 75.0,
+    "salary_mentioned": 90.0,
+    "min_years_experience": 70.0,
+    "city": 80.0,
+    "country": 70.0,
+    "skills_precision": 80.65843621399176,
+    "skills_recall": 63.02250803858521,
+    "skills_f1": 70.7581227436823,
+    "overall": 78.41756919374248
+  },
+  "failures": {
+    "by_error_type": {
+      "ValidationError": 11
+    },
+    "by_first_loc": {
+      "skills": 10,
+      "skills.*.name": 1
+    }
+  },
+  "constraint_violations": null,
+  "intervals": {
+    "first_try": {
+      "low": 62.69430358685175,
+      "high": 90.49489282271013
+    },
+    "final": {
+      "low": 78.67654163738308,
+      "high": 98.15229762087296
+    },
+    "field_accuracy": {
+      "low": 83.58884351792153,
+      "high": 90.48888888888888
+    },
+    "end_to_end": {
+      "low": 64.52124935995904,
+      "high": 88.7893864013267
+    }
+  },
+  "temperature": null,
+  "providers": {
+    "Claude Platform on AWS": 39
+  },
+  "reasoning": "off",
+  "docs": [
+    {
+      "doc_id": "jd_001",
+      "run_id": "eval-B-86ab75-jd_001",
+      "status": "valid",
+      "raw_posting": {
+        "title": "GCP GENAI Engineer",
+        "company": "Impetus",
+        "seniority": "mid",
+        "min_years_experience": 4,
+        "skills": [
+          {
+            "name": "Google Cloud Platform",
+            "required": true
+          },
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "Vertex AI",
+            "required": true
+          },
+          {
+            "name": "Generative AI",
+            "required": true
+          },
+          {
+            "name": "Large Language Models",
+            "required": false
+          },
+          {
+            "name": "Google Kubernetes Engine",
+            "required": false
+          },
+          {
+            "name": "Cloud Functions",
+            "required": false
+          },
+          {
+            "name": "BigQuery",
+            "required": false
+          },
+          {
+            "name": "REST APIs",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "hybrid"
+        },
+        "salary_mentioned": false
+      },
+      "posting": {
+        "title": "GCP GENAI Engineer",
+        "company": "Impetus",
+        "seniority": "mid",
+        "min_years_experience": 4,
+        "skills": [
+          {
+            "name": "Google Cloud Platform",
+            "required": true
+          },
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "Vertex AI",
+            "required": true
+          },
+          {
+            "name": "Generative AI",
+            "required": true
+          },
+          {
+            "name": "Large Language Models",
+            "required": false
+          },
+          {
+            "name": "Google Kubernetes Engine",
+            "required": false
+          },
+          {
+            "name": "Cloud Functions",
+            "required": false
+          },
+          {
+            "name": "BigQuery",
+            "required": false
+          },
+          {
+            "name": "REST APIs",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "hybrid"
+        },
+        "salary_mentioned": false
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_002",
+      "run_id": "eval-B-86ab75-jd_002",
+      "status": "invalid",
+      "raw_posting": null,
+      "posting": null,
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_003",
+      "run_id": "eval-B-86ab75-jd_003",
+      "status": "invalid",
+      "raw_posting": null,
+      "posting": null,
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_004",
+      "run_id": "eval-B-86ab75-jd_004",
+      "status": "valid",
+      "raw_posting": {
+        "title": "AI Engineer – Generative AI",
+        "company": "TrnDigital",
+        "seniority": "mid",
+        "min_years_experience": 3,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "LangChain",
+            "required": true
+          },
+          {
+            "name": "LangGraph",
+            "required": true
+          },
+          {
+            "name": "LangSmith",
+            "required": true
+          },
+          {
+            "name": "LlamaIndex",
+            "required": true
+          },
+          {
+            "name": "Hugging Face Transformers",
+            "required": true
+          },
+          {
+            "name": "OpenAI SDK",
+            "required": true
+          },
+          {
+            "name": "RAG",
+            "required": true
+          },
+          {
+            "name": "Vector databases",
+            "required": true
+          },
+          {
+            "name": "Semantic search",
+            "required": true
+          },
+          {
+            "name": "LoRA",
+            "required": true
+          },
+          {
+            "name": "Prompt engineering",
+            "required": true
+          },
+          {
+            "name": "Large Language Models",
+            "required": true
+          },
+          {
+            "name": "Transformer architectures",
+            "required": true
+          },
+          {
+            "name": "GPT-4",
+            "required": false
+          },
+          {
+            "name": "Claude",
+            "required": false
+          },
+          {
+            "name": "Llama",
+            "required": false
+          },
+          {
+            "name": "Gemini",
+            "required": false
+          },
+          {
+            "name": "Microsoft 365 Copilot",
+            "required": false
+          },
+          {
+            "name": "Azure OpenAI Service",
+            "required": false
+          },
+          {
+            "name": "Azure AI services",
+            "required": false
+          },
+          {
+            "name": "Pinecone",
+            "required": false
+          },
+          {
+            "name": "Weaviate",
+            "required": false
+          },
+          {
+            "name": "ChromaDB",
+            "required": false
+          },
+          {
+            "name": "FAISS",
+            "required": false
+          },
+          {
+            "name": "MLOps",
+            "required": false
+          },
+          {
+            "name": "LLMOps",
+            "required": false
+          },
+          {
+            "name": "Multimodal AI",
+            "required": false
+          },
+          {
+            "name": "Agent-based architectures",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": null,
+          "country": "India",
+          "mode": "remote"
+        },
+        "salary_mentioned": false
+      },
+      "posting": {
+        "title": "AI Engineer – Generative AI",
+        "company": "TrnDigital",
+        "seniority": "mid",
+        "min_years_experience": 3,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "LangChain",
+            "required": true
+          },
+          {
+            "name": "LangGraph",
+            "required": true
+          },
+          {
+            "name": "LangSmith",
+            "required": true
+          },
+          {
+            "name": "LlamaIndex",
+            "required": true
+          },
+          {
+            "name": "Hugging Face Transformers",
+            "required": true
+          },
+          {
+            "name": "OpenAI SDK",
+            "required": true
+          },
+          {
+            "name": "Retrieval-Augmented Generation",
+            "required": true
+          },
+          {
+            "name": "Vector databases",
+            "required": true
+          },
+          {
+            "name": "Semantic search",
+            "required": true
+          },
+          {
+            "name": "LoRA",
+            "required": true
+          },
+          {
+            "name": "Prompt engineering",
+            "required": true
+          },
+          {
+            "name": "Large Language Models",
+            "required": true
+          },
+          {
+            "name": "Transformer architectures",
+            "required": true
+          },
+          {
+            "name": "GPT-4",
+            "required": false
+          },
+          {
+            "name": "Claude",
+            "required": false
+          },
+          {
+            "name": "Llama",
+            "required": false
+          },
+          {
+            "name": "Gemini",
+            "required": false
+          },
+          {
+            "name": "Microsoft 365 Copilot",
+            "required": false
+          },
+          {
+            "name": "Azure OpenAI Service",
+            "required": false
+          },
+          {
+            "name": "Azure AI services",
+            "required": false
+          },
+          {
+            "name": "Pinecone",
+            "required": false
+          },
+          {
+            "name": "Weaviate",
+            "required": false
+          },
+          {
+            "name": "ChromaDB",
+            "required": false
+          },
+          {
+            "name": "FAISS",
+            "required": false
+          },
+          {
+            "name": "MLOps",
+            "required": false
+          },
+          {
+            "name": "LLMOps",
+            "required": false
+          },
+          {
+            "name": "Multimodal AI",
+            "required": false
+          },
+          {
+            "name": "Agent-based architectures",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": null,
+          "country": "India",
+          "mode": "remote"
+        },
+        "salary_mentioned": false
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_005",
+      "run_id": "eval-B-86ab75-jd_005",
+      "status": "valid",
+      "raw_posting": {
+        "title": "AI Engineering Specialist - Python",
+        "company": "Happiest Minds Technologies",
+        "seniority": "mid",
+        "min_years_experience": null,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "LangChain",
+            "required": true
+          },
+          {
+            "name": "LangGraph",
+            "required": true
+          },
+          {
+            "name": "CrewAI",
+            "required": true
+          },
+          {
+            "name": "AutoGen",
+            "required": true
+          },
+          {
+            "name": "RAG",
+            "required": true
+          },
+          {
+            "name": "Vector databases",
+            "required": true
+          },
+          {
+            "name": "OpenAI",
+            "required": true
+          },
+          {
+            "name": "Azure OpenAI",
+            "required": true
+          },
+          {
+            "name": "Claude",
+            "required": true
+          },
+          {
+            "name": "Gemini",
+            "required": true
+          },
+          {
+            "name": "Llama",
+            "required": true
+          },
+          {
+            "name": "Mistral",
+            "required": true
+          },
+          {
+            "name": "FastAPI",
+            "required": true
+          },
+          {
+            "name": "Flask",
+            "required": true
+          },
+          {
+            "name": "Prompt engineering",
+            "required": true
+          },
+          {
+            "name": "Semantic search",
+            "required": true
+          },
+          {
+            "name": "Pinecone",
+            "required": true
+          },
+          {
+            "name": "ChromaDB",
+            "required": true
+          },
+          {
+            "name": "Weaviate",
+            "required": true
+          },
+          {
+            "name": "FAISS",
+            "required": true
+          },
+          {
+            "name": "Azure AI Search",
+            "required": true
+          },
+          {
+            "name": "PostgreSQL",
+            "required": true
+          },
+          {
+            "name": "MongoDB",
+            "required": true
+          },
+          {
+            "name": "SQL Server",
+            "required": true
+          },
+          {
+            "name": "Cosmos DB",
+            "required": true
+          },
+          {
+            "name": "Docker",
+            "required": true
+          },
+          {
+            "name": "Kubernetes",
+            "required": true
+          },
+          {
+            "name": "CI/CD",
+            "required": true
+          },
+          {
+            "name": "Git",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "posting": {
+        "title": "AI Engineering Specialist - Python",
+        "company": "Happiest Minds Technologies",
+        "seniority": "mid",
+        "min_years_experience": null,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "LangChain",
+            "required": true
+          },
+          {
+            "name": "LangGraph",
+            "required": true
+          },
+          {
+            "name": "CrewAI",
+            "required": true
+          },
+          {
+            "name": "AutoGen",
+            "required": true
+          },
+          {
+            "name": "Retrieval-Augmented Generation",
+            "required": true
+          },
+          {
+            "name": "Vector databases",
+            "required": true
+          },
+          {
+            "name": "OpenAI",
+            "required": true
+          },
+          {
+            "name": "Azure OpenAI",
+            "required": true
+          },
+          {
+            "name": "Claude",
+            "required": true
+          },
+          {
+            "name": "Gemini",
+            "required": true
+          },
+          {
+            "name": "Llama",
+            "required": true
+          },
+          {
+            "name": "Mistral",
+            "required": true
+          },
+          {
+            "name": "FastAPI",
+            "required": true
+          },
+          {
+            "name": "Flask",
+            "required": true
+          },
+          {
+            "name": "Prompt engineering",
+            "required": true
+          },
+          {
+            "name": "Semantic search",
+            "required": true
+          },
+          {
+            "name": "Pinecone",
+            "required": true
+          },
+          {
+            "name": "ChromaDB",
+            "required": true
+          },
+          {
+            "name": "Weaviate",
+            "required": true
+          },
+          {
+            "name": "FAISS",
+            "required": true
+          },
+          {
+            "name": "Azure AI Search",
+            "required": true
+          },
+          {
+            "name": "PostgreSQL",
+            "required": true
+          },
+          {
+            "name": "MongoDB",
+            "required": true
+          },
+          {
+            "name": "SQL Server",
+            "required": true
+          },
+          {
+            "name": "Cosmos DB",
+            "required": true
+          },
+          {
+            "name": "Docker",
+            "required": true
+          },
+          {
+            "name": "Kubernetes",
+            "required": true
+          },
+          {
+            "name": "CI/CD",
+            "required": true
+          },
+          {
+            "name": "Git",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_006",
+      "run_id": "eval-B-86ab75-jd_006",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Artificial Intelligence Engineer",
+        "company": "PeopleX Ventures",
+        "seniority": "mid",
+        "min_years_experience": null,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "Pandas",
+            "required": true
+          },
+          {
+            "name": "NumPy",
+            "required": true
+          },
+          {
+            "name": "scikit-learn",
+            "required": true
+          },
+          {
+            "name": "Prompt engineering",
+            "required": true
+          },
+          {
+            "name": "RAG",
+            "required": true
+          },
+          {
+            "name": "Agentic workflows",
+            "required": true
+          },
+          {
+            "name": "Vector databases",
+            "required": true
+          },
+          {
+            "name": "Databases",
+            "required": true
+          },
+          {
+            "name": "Docker",
+            "required": true
+          },
+          {
+            "name": "Data structures and algorithms",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "hybrid"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Artificial Intelligence Engineer",
+        "company": "PeopleX Ventures",
+        "seniority": "mid",
+        "min_years_experience": null,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "Pandas",
+            "required": true
+          },
+          {
+            "name": "NumPy",
+            "required": true
+          },
+          {
+            "name": "scikit-learn",
+            "required": true
+          },
+          {
+            "name": "Prompt engineering",
+            "required": true
+          },
+          {
+            "name": "Retrieval-Augmented Generation",
+            "required": true
+          },
+          {
+            "name": "Agentic workflows",
+            "required": true
+          },
+          {
+            "name": "Vector databases",
+            "required": true
+          },
+          {
+            "name": "Databases",
+            "required": true
+          },
+          {
+            "name": "Docker",
+            "required": true
+          },
+          {
+            "name": "Data structures and algorithms",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "hybrid"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_007",
+      "run_id": "eval-B-86ab75-jd_007",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Artificial Intelligence Engineer",
+        "company": "SkyTrainings",
+        "seniority": "junior",
+        "min_years_experience": 0,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "Machine Learning",
+            "required": true
+          },
+          {
+            "name": "NLP",
+            "required": true
+          },
+          {
+            "name": "TensorFlow",
+            "required": true
+          },
+          {
+            "name": "PyTorch",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "posting": {
+        "title": "Artificial Intelligence Engineer",
+        "company": "SkyTrainings",
+        "seniority": "junior",
+        "min_years_experience": 0,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "Machine Learning",
+            "required": true
+          },
+          {
+            "name": "Natural Language Processing",
+            "required": true
+          },
+          {
+            "name": "TensorFlow",
+            "required": true
+          },
+          {
+            "name": "PyTorch",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_008",
+      "run_id": "eval-B-86ab75-jd_008",
+      "status": "valid",
+      "raw_posting": {
+        "title": "GenAI Engineer",
+        "company": "Ascendion",
+        "seniority": "mid",
+        "min_years_experience": 4,
+        "skills": [
+          {
+            "name": "Machine Learning",
+            "required": true
+          },
+          {
+            "name": "Deep Learning",
+            "required": true
+          },
+          {
+            "name": "Generative AI",
+            "required": true
+          },
+          {
+            "name": "LangChain",
+            "required": true
+          },
+          {
+            "name": "AutoGen",
+            "required": true
+          },
+          {
+            "name": "OpenAI API",
+            "required": true
+          },
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "Prompt Engineering",
+            "required": true
+          },
+          {
+            "name": "API Integration",
+            "required": true
+          },
+          {
+            "name": "AWS",
+            "required": true
+          },
+          {
+            "name": "Azure",
+            "required": true
+          },
+          {
+            "name": "LLM",
+            "required": true
+          },
+          {
+            "name": "RAG",
+            "required": true
+          },
+          {
+            "name": "Agentic AI",
+            "required": true
+          },
+          {
+            "name": "Vector Databases",
+            "required": true
+          },
+          {
+            "name": "Natural Language Processing",
+            "required": false
+          },
+          {
+            "name": "Big Data",
+            "required": false
+          },
+          {
+            "name": "Databases",
+            "required": false
+          },
+          {
+            "name": "Fine-tuning",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "posting": {
+        "title": "GenAI Engineer",
+        "company": "Ascendion",
+        "seniority": "mid",
+        "min_years_experience": 4,
+        "skills": [
+          {
+            "name": "Machine Learning",
+            "required": true
+          },
+          {
+            "name": "Deep Learning",
+            "required": true
+          },
+          {
+            "name": "Generative AI",
+            "required": true
+          },
+          {
+            "name": "LangChain",
+            "required": true
+          },
+          {
+            "name": "AutoGen",
+            "required": true
+          },
+          {
+            "name": "OpenAI API",
+            "required": true
+          },
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "Prompt Engineering",
+            "required": true
+          },
+          {
+            "name": "API Integration",
+            "required": true
+          },
+          {
+            "name": "AWS",
+            "required": true
+          },
+          {
+            "name": "Microsoft Azure",
+            "required": true
+          },
+          {
+            "name": "Large Language Models",
+            "required": true
+          },
+          {
+            "name": "Retrieval-Augmented Generation",
+            "required": true
+          },
+          {
+            "name": "Agentic AI",
+            "required": true
+          },
+          {
+            "name": "Vector Databases",
+            "required": true
+          },
+          {
+            "name": "Natural Language Processing",
+            "required": false
+          },
+          {
+            "name": "Big Data",
+            "required": false
+          },
+          {
+            "name": "Databases",
+            "required": false
+          },
+          {
+            "name": "Fine-tuning",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_009",
+      "run_id": "eval-B-86ab75-jd_009",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Python Developer – GenAI/NLP Integration",
+        "company": "Gramener",
+        "seniority": "mid",
+        "min_years_experience": 4,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "GenAI",
+            "required": true
+          },
+          {
+            "name": "NLP",
+            "required": true
+          },
+          {
+            "name": "Pandas",
+            "required": true
+          },
+          {
+            "name": "Dask",
+            "required": false
+          },
+          {
+            "name": "PySpark",
+            "required": false
+          },
+          {
+            "name": "RESTful API design",
+            "required": true
+          },
+          {
+            "name": "FastAPI",
+            "required": true
+          },
+          {
+            "name": "Flask",
+            "required": false
+          },
+          {
+            "name": "Django",
+            "required": false
+          },
+          {
+            "name": "PostgreSQL",
+            "required": true
+          },
+          {
+            "name": "MySQL",
+            "required": true
+          },
+          {
+            "name": "MongoDB",
+            "required": true
+          },
+          {
+            "name": "Pinecone",
+            "required": true
+          },
+          {
+            "name": "Amazon Bedrock Vector Store",
+            "required": true
+          },
+          {
+            "name": "Amazon OpenSearch Serverless",
+            "required": true
+          },
+          {
+            "name": "Docker",
+            "required": true
+          },
+          {
+            "name": "AWS Lambda",
+            "required": true
+          },
+          {
+            "name": "Amazon S3",
+            "required": true
+          },
+          {
+            "name": "Amazon ECS",
+            "required": true
+          },
+          {
+            "name": "Amazon EKS",
+            "required": true
+          },
+          {
+            "name": "CI/CD",
+            "required": true
+          },
+          {
+            "name": "Git",
+            "required": true
+          },
+          {
+            "name": "LangGraph",
+            "required": false
+          },
+          {
+            "name": "LangChain",
+            "required": false
+          },
+          {
+            "name": "Prompt engineering",
+            "required": false
+          },
+          {
+            "name": "LLM fine-tuning",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "posting": {
+        "title": "Python Developer – GenAI/NLP Integration",
+        "company": "Gramener",
+        "seniority": "mid",
+        "min_years_experience": 4,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "Generative AI",
+            "required": true
+          },
+          {
+            "name": "Natural Language Processing",
+            "required": true
+          },
+          {
+            "name": "Pandas",
+            "required": true
+          },
+          {
+            "name": "Dask",
+            "required": false
+          },
+          {
+            "name": "PySpark",
+            "required": false
+          },
+          {
+            "name": "RESTful API design",
+            "required": true
+          },
+          {
+            "name": "FastAPI",
+            "required": true
+          },
+          {
+            "name": "Flask",
+            "required": false
+          },
+          {
+            "name": "Django",
+            "required": false
+          },
+          {
+            "name": "PostgreSQL",
+            "required": true
+          },
+          {
+            "name": "MySQL",
+            "required": true
+          },
+          {
+            "name": "MongoDB",
+            "required": true
+          },
+          {
+            "name": "Pinecone",
+            "required": true
+          },
+          {
+            "name": "Amazon Bedrock Vector Store",
+            "required": true
+          },
+          {
+            "name": "Amazon OpenSearch Serverless",
+            "required": true
+          },
+          {
+            "name": "Docker",
+            "required": true
+          },
+          {
+            "name": "AWS Lambda",
+            "required": true
+          },
+          {
+            "name": "Amazon S3",
+            "required": true
+          },
+          {
+            "name": "Amazon ECS",
+            "required": true
+          },
+          {
+            "name": "Amazon EKS",
+            "required": true
+          },
+          {
+            "name": "CI/CD",
+            "required": true
+          },
+          {
+            "name": "Git",
+            "required": true
+          },
+          {
+            "name": "LangGraph",
+            "required": false
+          },
+          {
+            "name": "LangChain",
+            "required": false
+          },
+          {
+            "name": "Prompt engineering",
+            "required": false
+          },
+          {
+            "name": "LLM fine-tuning",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_010",
+      "run_id": "eval-B-86ab75-jd_010",
+      "status": "valid",
+      "raw_posting": {
+        "title": "AI Agent Engineer Intern",
+        "company": "Lexsi Labs",
+        "seniority": "intern",
+        "min_years_experience": null,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "LLMs",
+            "required": true
+          },
+          {
+            "name": "AI agents",
+            "required": true
+          },
+          {
+            "name": "Agent frameworks",
+            "required": false
+          },
+          {
+            "name": "Evaluation pipelines",
+            "required": false
+          },
+          {
+            "name": "Backend systems",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Mumbai",
+          "country": null,
+          "mode": "remote"
+        },
+        "salary_mentioned": false
+      },
+      "posting": {
+        "title": "AI Agent Engineer Intern",
+        "company": "Lexsi Labs",
+        "seniority": "intern",
+        "min_years_experience": null,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "Large Language Models",
+            "required": true
+          },
+          {
+            "name": "AI agents",
+            "required": true
+          },
+          {
+            "name": "Agent frameworks",
+            "required": false
+          },
+          {
+            "name": "Evaluation pipelines",
+            "required": false
+          },
+          {
+            "name": "Backend systems",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Mumbai",
+          "country": null,
+          "mode": "remote"
+        },
+        "salary_mentioned": false
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_011",
+      "run_id": "eval-B-86ab75-jd_011",
+      "status": "valid",
+      "raw_posting": {
+        "title": "AI Technical Architect",
+        "company": "Capgemini",
+        "seniority": "lead",
+        "min_years_experience": 12,
+        "skills": [
+          {
+            "name": "Generative AI",
+            "required": true
+          },
+          {
+            "name": "LLM",
+            "required": true
+          },
+          {
+            "name": "Agentic workflows",
+            "required": true
+          },
+          {
+            "name": "APIs",
+            "required": true
+          },
+          {
+            "name": "Orchestration frameworks",
+            "required": true
+          },
+          {
+            "name": "Cloud-native architecture",
+            "required": true
+          },
+          {
+            "name": "Machine learning",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": "Hyderabad",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "posting": {
+        "title": "AI Technical Architect",
+        "company": "Capgemini",
+        "seniority": "lead",
+        "min_years_experience": 12,
+        "skills": [
+          {
+            "name": "Generative AI",
+            "required": true
+          },
+          {
+            "name": "Large Language Models",
+            "required": true
+          },
+          {
+            "name": "Agentic workflows",
+            "required": true
+          },
+          {
+            "name": "APIs",
+            "required": true
+          },
+          {
+            "name": "Orchestration frameworks",
+            "required": true
+          },
+          {
+            "name": "Cloud-native architecture",
+            "required": true
+          },
+          {
+            "name": "Machine Learning",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": "Hyderabad",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_012",
+      "run_id": "eval-B-86ab75-jd_012",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Guitar Facilitator",
+        "company": "CANDIIDUS International School",
+        "seniority": "junior",
+        "min_years_experience": 1,
+        "skills": [
+          {
+            "name": "Guitar",
+            "required": true
+          },
+          {
+            "name": "Music Theory",
+            "required": true
+          },
+          {
+            "name": "Music Notation Reading",
+            "required": true
+          },
+          {
+            "name": "Chords",
+            "required": true
+          },
+          {
+            "name": "Strumming",
+            "required": true
+          },
+          {
+            "name": "Scales",
+            "required": true
+          },
+          {
+            "name": "Fingerstyle",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": "Hyderabad",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "posting": {
+        "title": "Guitar Facilitator",
+        "company": "CANDIIDUS International School",
+        "seniority": "junior",
+        "min_years_experience": 1,
+        "skills": [
+          {
+            "name": "Guitar",
+            "required": true
+          },
+          {
+            "name": "Music Theory",
+            "required": true
+          },
+          {
+            "name": "Music Notation Reading",
+            "required": true
+          },
+          {
+            "name": "Chords",
+            "required": true
+          },
+          {
+            "name": "Strumming",
+            "required": true
+          },
+          {
+            "name": "Scales",
+            "required": true
+          },
+          {
+            "name": "Fingerstyle",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": "Hyderabad",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_013",
+      "run_id": "eval-B-86ab75-jd_013",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Musician",
+        "company": "John's Zamar School of Music",
+        "seniority": "mid",
+        "min_years_experience": null,
+        "skills": [
+          {
+            "name": "Keyboard",
+            "required": true
+          },
+          {
+            "name": "Piano",
+            "required": true
+          },
+          {
+            "name": "Drums",
+            "required": true
+          },
+          {
+            "name": "Music Theory",
+            "required": true
+          },
+          {
+            "name": "Trinity College London Grade Exams",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Chennai",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "posting": {
+        "title": "Musician",
+        "company": "John's Zamar School of Music",
+        "seniority": "mid",
+        "min_years_experience": null,
+        "skills": [
+          {
+            "name": "Keyboard",
+            "required": true
+          },
+          {
+            "name": "Piano",
+            "required": true
+          },
+          {
+            "name": "Drums",
+            "required": true
+          },
+          {
+            "name": "Music Theory",
+            "required": true
+          },
+          {
+            "name": "Trinity College London Grade Exams",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Chennai",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_014",
+      "run_id": "eval-B-86ab75-jd_014",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Software Engineer - AI Platform",
+        "company": "InferEdge",
+        "seniority": "mid",
+        "min_years_experience": 2,
+        "skills": [
+          {
+            "name": "Kubernetes",
+            "required": true
+          },
+          {
+            "name": "PostgreSQL",
+            "required": true
+          },
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "SQL",
+            "required": true
+          },
+          {
+            "name": "Airflow",
+            "required": true
+          },
+          {
+            "name": "AWS",
+            "required": false
+          },
+          {
+            "name": "Google ADK",
+            "required": false
+          },
+          {
+            "name": "Kafka",
+            "required": false
+          },
+          {
+            "name": "Langfuse",
+            "required": false
+          },
+          {
+            "name": "Arize Phoenix",
+            "required": false
+          },
+          {
+            "name": "MCP",
+            "required": false
+          },
+          {
+            "name": "Claude Code",
+            "required": false
+          },
+          {
+            "name": "Codex",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Mumbai",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Software Engineer - AI Platform",
+        "company": "InferEdge",
+        "seniority": "mid",
+        "min_years_experience": 2,
+        "skills": [
+          {
+            "name": "Kubernetes",
+            "required": true
+          },
+          {
+            "name": "PostgreSQL",
+            "required": true
+          },
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "SQL",
+            "required": true
+          },
+          {
+            "name": "Airflow",
+            "required": true
+          },
+          {
+            "name": "AWS",
+            "required": false
+          },
+          {
+            "name": "Google ADK",
+            "required": false
+          },
+          {
+            "name": "Apache Kafka",
+            "required": false
+          },
+          {
+            "name": "Langfuse",
+            "required": false
+          },
+          {
+            "name": "Arize Phoenix",
+            "required": false
+          },
+          {
+            "name": "MCP",
+            "required": false
+          },
+          {
+            "name": "Claude Code",
+            "required": false
+          },
+          {
+            "name": "Codex",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Mumbai",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_015",
+      "run_id": "eval-B-86ab75-jd_015",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Sr Machine Learning Engineer",
+        "company": "Finku",
+        "seniority": "senior",
+        "min_years_experience": 3,
+        "skills": [
+          {
+            "name": "MySQL",
+            "required": true
+          },
+          {
+            "name": "Data Analytics",
+            "required": true
+          },
+          {
+            "name": "Machine Learning",
+            "required": true
+          },
+          {
+            "name": "React Native",
+            "required": false
+          },
+          {
+            "name": "Node.js",
+            "required": false
+          },
+          {
+            "name": "AWS",
+            "required": false
+          },
+          {
+            "name": "GenAI",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": "Jakarta",
+          "country": "Indonesia",
+          "mode": "hybrid"
+        },
+        "salary_mentioned": false
+      },
+      "posting": {
+        "title": "Sr Machine Learning Engineer",
+        "company": "Finku",
+        "seniority": "senior",
+        "min_years_experience": 3,
+        "skills": [
+          {
+            "name": "MySQL",
+            "required": true
+          },
+          {
+            "name": "Data Analytics",
+            "required": true
+          },
+          {
+            "name": "Machine Learning",
+            "required": true
+          },
+          {
+            "name": "React Native",
+            "required": false
+          },
+          {
+            "name": "Node.js",
+            "required": false
+          },
+          {
+            "name": "AWS",
+            "required": false
+          },
+          {
+            "name": "Generative AI",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": "Jakarta",
+          "country": "Indonesia",
+          "mode": "hybrid"
+        },
+        "salary_mentioned": false
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_016",
+      "run_id": "eval-B-86ab75-jd_016",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Senior Software Engineer",
+        "company": "FleetWorks",
+        "seniority": "senior",
+        "min_years_experience": 3,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "TypeScript",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": null,
+          "country": "United States",
+          "mode": "onsite"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Senior Software Engineer",
+        "company": "FleetWorks",
+        "seniority": "senior",
+        "min_years_experience": 3,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "TypeScript",
+            "required": true
+          }
+        ],
+        "location": {
+          "city": null,
+          "country": "United States",
+          "mode": "onsite"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_017",
+      "run_id": "eval-B-86ab75-jd_017",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Growth & Content Marketing",
+        "company": "Finku",
+        "seniority": "mid",
+        "min_years_experience": 2,
+        "skills": [
+          {
+            "name": "Meta Ads",
+            "required": true
+          },
+          {
+            "name": "TikTok Ads",
+            "required": true
+          },
+          {
+            "name": "Google Ads",
+            "required": true
+          },
+          {
+            "name": "React Native",
+            "required": false
+          },
+          {
+            "name": "Node.js",
+            "required": false
+          },
+          {
+            "name": "AWS",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Jakarta",
+          "country": "Indonesia",
+          "mode": "unspecified"
+        },
+        "salary_mentioned": false
+      },
+      "posting": {
+        "title": "Growth & Content Marketing",
+        "company": "Finku",
+        "seniority": "mid",
+        "min_years_experience": 2,
+        "skills": [
+          {
+            "name": "Meta Ads",
+            "required": true
+          },
+          {
+            "name": "TikTok Ads",
+            "required": true
+          },
+          {
+            "name": "Google Ads",
+            "required": true
+          },
+          {
+            "name": "React Native",
+            "required": false
+          },
+          {
+            "name": "Node.js",
+            "required": false
+          },
+          {
+            "name": "AWS",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Jakarta",
+          "country": "Indonesia",
+          "mode": "unspecified"
+        },
+        "salary_mentioned": false
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_018",
+      "run_id": "eval-B-86ab75-jd_018",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Business Development Associate (Renewals)",
+        "company": "Codingal",
+        "seniority": "junior",
+        "min_years_experience": 1,
+        "skills": [
+          {
+            "name": "Python",
+            "required": false
+          },
+          {
+            "name": "Django",
+            "required": false
+          },
+          {
+            "name": "React",
+            "required": false
+          },
+          {
+            "name": "Next.js",
+            "required": false
+          },
+          {
+            "name": "Scratch",
+            "required": false
+          },
+          {
+            "name": "Roblox",
+            "required": false
+          },
+          {
+            "name": "Minecraft",
+            "required": false
+          },
+          {
+            "name": "MIT App Inventor",
+            "required": false
+          },
+          {
+            "name": "Thunkable",
+            "required": false
+          },
+          {
+            "name": "Pygame",
+            "required": false
+          },
+          {
+            "name": "HTML/CSS",
+            "required": false
+          },
+          {
+            "name": "JavaScript",
+            "required": false
+          },
+          {
+            "name": "Java",
+            "required": false
+          },
+          {
+            "name": "ChatGPT",
+            "required": false
+          },
+          {
+            "name": "Machine Learning",
+            "required": false
+          },
+          {
+            "name": "Data Science",
+            "required": false
+          },
+          {
+            "name": "WhatsApp",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Business Development Associate (Renewals)",
+        "company": "Codingal",
+        "seniority": "junior",
+        "min_years_experience": 1,
+        "skills": [
+          {
+            "name": "Python",
+            "required": false
+          },
+          {
+            "name": "Django",
+            "required": false
+          },
+          {
+            "name": "React",
+            "required": false
+          },
+          {
+            "name": "Next.js",
+            "required": false
+          },
+          {
+            "name": "Scratch",
+            "required": false
+          },
+          {
+            "name": "Roblox",
+            "required": false
+          },
+          {
+            "name": "Minecraft",
+            "required": false
+          },
+          {
+            "name": "MIT App Inventor",
+            "required": false
+          },
+          {
+            "name": "Thunkable",
+            "required": false
+          },
+          {
+            "name": "Pygame",
+            "required": false
+          },
+          {
+            "name": "HTML/CSS",
+            "required": false
+          },
+          {
+            "name": "JavaScript",
+            "required": false
+          },
+          {
+            "name": "Java",
+            "required": false
+          },
+          {
+            "name": "ChatGPT",
+            "required": false
+          },
+          {
+            "name": "Machine Learning",
+            "required": false
+          },
+          {
+            "name": "Data Science",
+            "required": false
+          },
+          {
+            "name": "WhatsApp",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_019",
+      "run_id": "eval-B-86ab75-jd_019",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Performance Marketing Specialist",
+        "company": "Codingal",
+        "seniority": "mid",
+        "min_years_experience": 1,
+        "skills": [
+          {
+            "name": "Google Ads",
+            "required": true
+          },
+          {
+            "name": "Facebook Ads Manager",
+            "required": true
+          },
+          {
+            "name": "Excel",
+            "required": true
+          },
+          {
+            "name": "Google Sheets",
+            "required": true
+          },
+          {
+            "name": "LeadSquared",
+            "required": false
+          },
+          {
+            "name": "HubSpot",
+            "required": false
+          },
+          {
+            "name": "Salesforce",
+            "required": false
+          },
+          {
+            "name": "Python",
+            "required": false
+          },
+          {
+            "name": "Django",
+            "required": false
+          },
+          {
+            "name": "React",
+            "required": false
+          },
+          {
+            "name": "Next.js",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Performance Marketing Specialist",
+        "company": "Codingal",
+        "seniority": "mid",
+        "min_years_experience": 1,
+        "skills": [
+          {
+            "name": "Google Ads",
+            "required": true
+          },
+          {
+            "name": "Facebook Ads Manager",
+            "required": true
+          },
+          {
+            "name": "Excel",
+            "required": true
+          },
+          {
+            "name": "Google Sheets",
+            "required": true
+          },
+          {
+            "name": "LeadSquared",
+            "required": false
+          },
+          {
+            "name": "HubSpot",
+            "required": false
+          },
+          {
+            "name": "Salesforce",
+            "required": false
+          },
+          {
+            "name": "Python",
+            "required": false
+          },
+          {
+            "name": "Django",
+            "required": false
+          },
+          {
+            "name": "React",
+            "required": false
+          },
+          {
+            "name": "Next.js",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_020",
+      "run_id": "eval-B-86ab75-jd_020",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Front-End Software Engineer (React/Typescript)",
+        "company": "ReactWise",
+        "seniority": "junior",
+        "min_years_experience": null,
+        "skills": [
+          {
+            "name": "React",
+            "required": true
+          },
+          {
+            "name": "TypeScript",
+            "required": true
+          },
+          {
+            "name": "HTML",
+            "required": true
+          },
+          {
+            "name": "CSS",
+            "required": true
+          },
+          {
+            "name": "JavaScript",
+            "required": true
+          },
+          {
+            "name": "Git",
+            "required": true
+          },
+          {
+            "name": "Figma",
+            "required": false
+          },
+          {
+            "name": "Relational databases",
+            "required": false
+          },
+          {
+            "name": "Python",
+            "required": false
+          },
+          {
+            "name": "Next.js",
+            "required": false
+          },
+          {
+            "name": "AWS",
+            "required": false
+          },
+          {
+            "name": "PostgreSQL",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Cambridge",
+          "country": "United Kingdom",
+          "mode": "hybrid"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Front-End Software Engineer (React/Typescript)",
+        "company": "ReactWise",
+        "seniority": "junior",
+        "min_years_experience": null,
+        "skills": [
+          {
+            "name": "React",
+            "required": true
+          },
+          {
+            "name": "TypeScript",
+            "required": true
+          },
+          {
+            "name": "HTML",
+            "required": true
+          },
+          {
+            "name": "CSS",
+            "required": true
+          },
+          {
+            "name": "JavaScript",
+            "required": true
+          },
+          {
+            "name": "Git",
+            "required": true
+          },
+          {
+            "name": "Figma",
+            "required": false
+          },
+          {
+            "name": "Relational databases",
+            "required": false
+          },
+          {
+            "name": "Python",
+            "required": false
+          },
+          {
+            "name": "Next.js",
+            "required": false
+          },
+          {
+            "name": "AWS",
+            "required": false
+          },
+          {
+            "name": "PostgreSQL",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Cambridge",
+          "country": "United Kingdom",
+          "mode": "hybrid"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_021",
+      "run_id": "eval-B-86ab75-jd_021",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Cybersecurity Engineer (Cloud & IT)",
+        "company": "erad",
+        "seniority": "mid",
+        "min_years_experience": 3,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "Linux",
+            "required": true
+          },
+          {
+            "name": "Information Security",
+            "required": true
+          },
+          {
+            "name": "Software Security",
+            "required": true
+          },
+          {
+            "name": "Penetration Testing",
+            "required": true
+          },
+          {
+            "name": "OWASP Top 10",
+            "required": true
+          },
+          {
+            "name": "Bash",
+            "required": true
+          },
+          {
+            "name": "SSH",
+            "required": true
+          },
+          {
+            "name": "TLS",
+            "required": true
+          },
+          {
+            "name": "DNS",
+            "required": true
+          },
+          {
+            "name": "Firewalls",
+            "required": true
+          },
+          {
+            "name": "VPN",
+            "required": true
+          },
+          {
+            "name": "WAF",
+            "required": true
+          },
+          {
+            "name": "Zero Trust",
+            "required": true
+          },
+          {
+            "name": "ISO 27001",
+            "required": true
+          },
+          {
+            "name": "SOC 2",
+            "required": true
+          },
+          {
+            "name": "MDM",
+            "required": true
+          },
+          {
+            "name": "Identity Provider",
+            "required": true
+          },
+          {
+            "name": "Incident Response",
+            "required": true
+          },
+          {
+            "name": "AWS",
+            "required": false
+          },
+          {
+            "name": "Snowflake",
+            "required": false
+          },
+          {
+            "name": "PostgreSQL",
+            "required": false
+          },
+          {
+            "name": "PHP",
+            "required": false
+          },
+          {
+            "name": "Symfony",
+            "required": false
+          },
+          {
+            "name": "React",
+            "required": false
+          },
+          {
+            "name": "Next.js",
+            "required": false
+          },
+          {
+            "name": "Infrastructure as Code",
+            "required": false
+          },
+          {
+            "name": "CI/CD",
+            "required": false
+          },
+          {
+            "name": "Container Security",
+            "required": false
+          },
+          {
+            "name": "OSCP",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": null,
+          "country": null,
+          "mode": "remote"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Cybersecurity Engineer (Cloud & IT)",
+        "company": "erad",
+        "seniority": "mid",
+        "min_years_experience": 3,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "Linux",
+            "required": true
+          },
+          {
+            "name": "Information Security",
+            "required": true
+          },
+          {
+            "name": "Software Security",
+            "required": true
+          },
+          {
+            "name": "Penetration Testing",
+            "required": true
+          },
+          {
+            "name": "OWASP Top 10",
+            "required": true
+          },
+          {
+            "name": "Bash",
+            "required": true
+          },
+          {
+            "name": "SSH",
+            "required": true
+          },
+          {
+            "name": "TLS",
+            "required": true
+          },
+          {
+            "name": "DNS",
+            "required": true
+          },
+          {
+            "name": "Firewalls",
+            "required": true
+          },
+          {
+            "name": "VPN",
+            "required": true
+          },
+          {
+            "name": "WAF",
+            "required": true
+          },
+          {
+            "name": "Zero Trust",
+            "required": true
+          },
+          {
+            "name": "ISO 27001",
+            "required": true
+          },
+          {
+            "name": "SOC 2",
+            "required": true
+          },
+          {
+            "name": "MDM",
+            "required": true
+          },
+          {
+            "name": "Identity Provider",
+            "required": true
+          },
+          {
+            "name": "Incident Response",
+            "required": true
+          },
+          {
+            "name": "AWS",
+            "required": false
+          },
+          {
+            "name": "Snowflake",
+            "required": false
+          },
+          {
+            "name": "PostgreSQL",
+            "required": false
+          },
+          {
+            "name": "PHP",
+            "required": false
+          },
+          {
+            "name": "Symfony",
+            "required": false
+          },
+          {
+            "name": "React",
+            "required": false
+          },
+          {
+            "name": "Next.js",
+            "required": false
+          },
+          {
+            "name": "Infrastructure as Code",
+            "required": false
+          },
+          {
+            "name": "CI/CD",
+            "required": false
+          },
+          {
+            "name": "Container Security",
+            "required": false
+          },
+          {
+            "name": "OSCP",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": null,
+          "country": null,
+          "mode": "remote"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_022",
+      "run_id": "eval-B-86ab75-jd_022",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Front End JavaScript / TypeScript Engineer",
+        "company": "GoGoGrandparent",
+        "seniority": "senior",
+        "min_years_experience": 6,
+        "skills": [
+          {
+            "name": "JavaScript",
+            "required": true
+          },
+          {
+            "name": "TypeScript",
+            "required": true
+          },
+          {
+            "name": "Webflow",
+            "required": true
+          },
+          {
+            "name": "jQuery",
+            "required": true
+          },
+          {
+            "name": "Node.js",
+            "required": true
+          },
+          {
+            "name": "REST",
+            "required": true
+          },
+          {
+            "name": "GraphQL",
+            "required": true
+          },
+          {
+            "name": "Playwright",
+            "required": true
+          },
+          {
+            "name": "Stripe",
+            "required": false
+          },
+          {
+            "name": "Vue.js",
+            "required": false
+          },
+          {
+            "name": "MySQL",
+            "required": false
+          },
+          {
+            "name": "Docker",
+            "required": false
+          },
+          {
+            "name": "Kubernetes",
+            "required": false
+          },
+          {
+            "name": "Jenkins",
+            "required": false
+          },
+          {
+            "name": "Express",
+            "required": false
+          },
+          {
+            "name": "esbuild",
+            "required": false
+          },
+          {
+            "name": "Vite",
+            "required": false
+          },
+          {
+            "name": "Rollup",
+            "required": false
+          },
+          {
+            "name": "Terser",
+            "required": false
+          },
+          {
+            "name": "Stripe Elements",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": null,
+          "country": "United States",
+          "mode": "remote"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Front End JavaScript / TypeScript Engineer",
+        "company": "GoGoGrandparent",
+        "seniority": "senior",
+        "min_years_experience": 6,
+        "skills": [
+          {
+            "name": "JavaScript",
+            "required": true
+          },
+          {
+            "name": "TypeScript",
+            "required": true
+          },
+          {
+            "name": "Webflow",
+            "required": true
+          },
+          {
+            "name": "jQuery",
+            "required": true
+          },
+          {
+            "name": "Node.js",
+            "required": true
+          },
+          {
+            "name": "REST APIs",
+            "required": true
+          },
+          {
+            "name": "GraphQL",
+            "required": true
+          },
+          {
+            "name": "Playwright",
+            "required": true
+          },
+          {
+            "name": "Stripe",
+            "required": false
+          },
+          {
+            "name": "Vue.js",
+            "required": false
+          },
+          {
+            "name": "MySQL",
+            "required": false
+          },
+          {
+            "name": "Docker",
+            "required": false
+          },
+          {
+            "name": "Kubernetes",
+            "required": false
+          },
+          {
+            "name": "Jenkins",
+            "required": false
+          },
+          {
+            "name": "Express",
+            "required": false
+          },
+          {
+            "name": "esbuild",
+            "required": false
+          },
+          {
+            "name": "Vite",
+            "required": false
+          },
+          {
+            "name": "Rollup",
+            "required": false
+          },
+          {
+            "name": "Terser",
+            "required": false
+          },
+          {
+            "name": "Stripe Elements",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": null,
+          "country": "United States",
+          "mode": "remote"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_023",
+      "run_id": "eval-B-86ab75-jd_023",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Data Engineer",
+        "company": "Saturn",
+        "seniority": "senior",
+        "min_years_experience": 3,
+        "skills": [
+          {
+            "name": "SQL",
+            "required": true
+          },
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "Kafka",
+            "required": true
+          },
+          {
+            "name": "Airflow",
+            "required": true
+          },
+          {
+            "name": "Dagster",
+            "required": true
+          },
+          {
+            "name": "Prefect",
+            "required": true
+          },
+          {
+            "name": "dbt",
+            "required": true
+          },
+          {
+            "name": "Data modelling",
+            "required": true
+          },
+          {
+            "name": "Data contracts",
+            "required": true
+          },
+          {
+            "name": "Schema design",
+            "required": true
+          },
+          {
+            "name": "AWS",
+            "required": false
+          },
+          {
+            "name": "Infrastructure as code",
+            "required": false
+          },
+          {
+            "name": "Change data capture",
+            "required": false
+          },
+          {
+            "name": "Retrieval-augmented generation",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "London",
+          "country": "United Kingdom",
+          "mode": "unspecified"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Data Engineer",
+        "company": "Saturn",
+        "seniority": "senior",
+        "min_years_experience": 3,
+        "skills": [
+          {
+            "name": "SQL",
+            "required": true
+          },
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "Apache Kafka",
+            "required": true
+          },
+          {
+            "name": "Airflow",
+            "required": true
+          },
+          {
+            "name": "Dagster",
+            "required": true
+          },
+          {
+            "name": "Prefect",
+            "required": true
+          },
+          {
+            "name": "dbt",
+            "required": true
+          },
+          {
+            "name": "Data modelling",
+            "required": true
+          },
+          {
+            "name": "Data contracts",
+            "required": true
+          },
+          {
+            "name": "Schema design",
+            "required": true
+          },
+          {
+            "name": "AWS",
+            "required": false
+          },
+          {
+            "name": "Infrastructure as code",
+            "required": false
+          },
+          {
+            "name": "Change data capture",
+            "required": false
+          },
+          {
+            "name": "Retrieval-Augmented Generation",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "London",
+          "country": "United Kingdom",
+          "mode": "unspecified"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_024",
+      "run_id": "eval-B-86ab75-jd_024",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Lead Product Manager",
+        "company": "Saturn",
+        "seniority": "lead",
+        "min_years_experience": 6,
+        "skills": [
+          {
+            "name": "LLM",
+            "required": true
+          },
+          {
+            "name": "AI agents",
+            "required": true
+          },
+          {
+            "name": "Agentic workflows",
+            "required": true
+          },
+          {
+            "name": "Prompt engineering",
+            "required": false
+          },
+          {
+            "name": "AI architecture",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "London",
+          "country": "United Kingdom",
+          "mode": "unspecified"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Lead Product Manager",
+        "company": "Saturn",
+        "seniority": "lead",
+        "min_years_experience": 6,
+        "skills": [
+          {
+            "name": "Large Language Models",
+            "required": true
+          },
+          {
+            "name": "AI agents",
+            "required": true
+          },
+          {
+            "name": "Agentic workflows",
+            "required": true
+          },
+          {
+            "name": "Prompt engineering",
+            "required": false
+          },
+          {
+            "name": "AI architecture",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "London",
+          "country": "United Kingdom",
+          "mode": "unspecified"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_025",
+      "run_id": "eval-B-86ab75-jd_025",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Lead Backend Engineer",
+        "company": "Aurora AI",
+        "seniority": "lead",
+        "min_years_experience": 4,
+        "skills": [
+          {
+            "name": "Python",
+            "required": false
+          },
+          {
+            "name": "Java",
+            "required": false
+          },
+          {
+            "name": "NoSQL",
+            "required": false
+          },
+          {
+            "name": "Flask",
+            "required": false
+          },
+          {
+            "name": "Spring Boot",
+            "required": false
+          },
+          {
+            "name": "Go",
+            "required": false
+          },
+          {
+            "name": "Distributed systems",
+            "required": false
+          },
+          {
+            "name": "Message queues",
+            "required": false
+          },
+          {
+            "name": "Event-driven architecture",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": null,
+          "mode": "onsite"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Lead Backend Engineer",
+        "company": "Aurora AI",
+        "seniority": "lead",
+        "min_years_experience": 4,
+        "skills": [
+          {
+            "name": "Python",
+            "required": false
+          },
+          {
+            "name": "Java",
+            "required": false
+          },
+          {
+            "name": "NoSQL",
+            "required": false
+          },
+          {
+            "name": "Flask",
+            "required": false
+          },
+          {
+            "name": "Spring Boot",
+            "required": false
+          },
+          {
+            "name": "Go",
+            "required": false
+          },
+          {
+            "name": "Distributed systems",
+            "required": false
+          },
+          {
+            "name": "Message queues",
+            "required": false
+          },
+          {
+            "name": "Event-driven architecture",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Bengaluru",
+          "country": null,
+          "mode": "onsite"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_026",
+      "run_id": "eval-B-86ab75-jd_026",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Software Engineer Intern",
+        "company": "SonicAI",
+        "seniority": "intern",
+        "min_years_experience": 0,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "REST APIs",
+            "required": true
+          },
+          {
+            "name": "Git",
+            "required": true
+          },
+          {
+            "name": "Data structures and algorithms",
+            "required": true
+          },
+          {
+            "name": "FastAPI",
+            "required": false
+          },
+          {
+            "name": "Flask",
+            "required": false
+          },
+          {
+            "name": "MongoDB",
+            "required": false
+          },
+          {
+            "name": "PostgreSQL",
+            "required": false
+          },
+          {
+            "name": "AWS",
+            "required": false
+          },
+          {
+            "name": "ClickHouse",
+            "required": false
+          },
+          {
+            "name": "LangChain",
+            "required": false
+          },
+          {
+            "name": "LlamaIndex",
+            "required": false
+          },
+          {
+            "name": "Hugging Face",
+            "required": false
+          },
+          {
+            "name": "Transformers",
+            "required": false
+          },
+          {
+            "name": "VectorDB",
+            "required": false
+          },
+          {
+            "name": "RAG",
+            "required": false
+          },
+          {
+            "name": "ChatGPT",
+            "required": false
+          },
+          {
+            "name": "LLMs",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": null,
+          "country": null,
+          "mode": "remote"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Software Engineer Intern",
+        "company": "SonicAI",
+        "seniority": "intern",
+        "min_years_experience": 0,
+        "skills": [
+          {
+            "name": "Python",
+            "required": true
+          },
+          {
+            "name": "REST APIs",
+            "required": true
+          },
+          {
+            "name": "Git",
+            "required": true
+          },
+          {
+            "name": "Data structures and algorithms",
+            "required": true
+          },
+          {
+            "name": "FastAPI",
+            "required": false
+          },
+          {
+            "name": "Flask",
+            "required": false
+          },
+          {
+            "name": "MongoDB",
+            "required": false
+          },
+          {
+            "name": "PostgreSQL",
+            "required": false
+          },
+          {
+            "name": "AWS",
+            "required": false
+          },
+          {
+            "name": "ClickHouse",
+            "required": false
+          },
+          {
+            "name": "LangChain",
+            "required": false
+          },
+          {
+            "name": "LlamaIndex",
+            "required": false
+          },
+          {
+            "name": "Hugging Face",
+            "required": false
+          },
+          {
+            "name": "Transformers",
+            "required": false
+          },
+          {
+            "name": "VectorDB",
+            "required": false
+          },
+          {
+            "name": "Retrieval-Augmented Generation",
+            "required": false
+          },
+          {
+            "name": "ChatGPT",
+            "required": false
+          },
+          {
+            "name": "Large Language Models",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": null,
+          "country": null,
+          "mode": "remote"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_027",
+      "run_id": "eval-B-86ab75-jd_027",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Technical Lead – Visual C++ & SQL Server",
+        "company": "Navtech",
+        "seniority": "lead",
+        "min_years_experience": 10,
+        "skills": [
+          {
+            "name": "C++",
+            "required": true
+          },
+          {
+            "name": "Visual C++",
+            "required": true
+          },
+          {
+            "name": "MSVC",
+            "required": true
+          },
+          {
+            "name": "SQL Server",
+            "required": true
+          },
+          {
+            "name": "Stored procedures",
+            "required": true
+          },
+          {
+            "name": "Query optimization",
+            "required": true
+          },
+          {
+            "name": "Software architecture",
+            "required": true
+          },
+          {
+            "name": "Code review",
+            "required": true
+          },
+          {
+            "name": "Debugging",
+            "required": true
+          },
+          {
+            "name": "WinDbg",
+            "required": true
+          },
+          {
+            "name": "Microsoft Visual Studio",
+            "required": true
+          },
+          {
+            "name": "Performance tuning",
+            "required": true
+          },
+          {
+            "name": "Legacy modernization",
+            "required": true
+          },
+          {
+            "name": "Windows Server",
+            "required": false
+          },
+          {
+            "name": "Kafka",
+            "required": false
+          },
+          {
+            "name": "MS Access",
+            "required": false
+          },
+          {
+            "name": "VBA",
+            "required": false
+          },
+          {
+            "name": "Ruby on Rails",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Hyderabad",
+          "country": "India",
+          "mode": "hybrid"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Technical Lead – Visual C++ & SQL Server",
+        "company": "Navtech",
+        "seniority": "lead",
+        "min_years_experience": 10,
+        "skills": [
+          {
+            "name": "C++",
+            "required": true
+          },
+          {
+            "name": "Visual C++",
+            "required": true
+          },
+          {
+            "name": "MSVC",
+            "required": true
+          },
+          {
+            "name": "SQL Server",
+            "required": true
+          },
+          {
+            "name": "Stored procedures",
+            "required": true
+          },
+          {
+            "name": "Query optimization",
+            "required": true
+          },
+          {
+            "name": "Software architecture",
+            "required": true
+          },
+          {
+            "name": "Code review",
+            "required": true
+          },
+          {
+            "name": "Debugging",
+            "required": true
+          },
+          {
+            "name": "WinDbg",
+            "required": true
+          },
+          {
+            "name": "Microsoft Visual Studio",
+            "required": true
+          },
+          {
+            "name": "Performance tuning",
+            "required": true
+          },
+          {
+            "name": "Legacy modernization",
+            "required": true
+          },
+          {
+            "name": "Windows Server",
+            "required": false
+          },
+          {
+            "name": "Apache Kafka",
+            "required": false
+          },
+          {
+            "name": "MS Access",
+            "required": false
+          },
+          {
+            "name": "VBA",
+            "required": false
+          },
+          {
+            "name": "Ruby on Rails",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Hyderabad",
+          "country": "India",
+          "mode": "hybrid"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_028",
+      "run_id": "eval-B-86ab75-jd_028",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Lead Software Engineer - (Web Platform)",
+        "company": "Bitwarden",
+        "seniority": "lead",
+        "min_years_experience": 8,
+        "skills": [
+          {
+            "name": "nx",
+            "required": true
+          },
+          {
+            "name": "webpack",
+            "required": true
+          },
+          {
+            "name": "Vite",
+            "required": false
+          },
+          {
+            "name": "npm",
+            "required": true
+          },
+          {
+            "name": "pnpm",
+            "required": false
+          },
+          {
+            "name": "Electron",
+            "required": true
+          },
+          {
+            "name": "Anthropic Claude",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Delhi NCR",
+          "country": null,
+          "mode": "unspecified"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Lead Software Engineer - (Web Platform)",
+        "company": "Bitwarden",
+        "seniority": "lead",
+        "min_years_experience": 8,
+        "skills": [
+          {
+            "name": "nx",
+            "required": true
+          },
+          {
+            "name": "webpack",
+            "required": true
+          },
+          {
+            "name": "Vite",
+            "required": false
+          },
+          {
+            "name": "npm",
+            "required": true
+          },
+          {
+            "name": "pnpm",
+            "required": false
+          },
+          {
+            "name": "Electron",
+            "required": true
+          },
+          {
+            "name": "Anthropic Claude",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Delhi NCR",
+          "country": null,
+          "mode": "unspecified"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_029",
+      "run_id": "eval-B-86ab75-jd_029",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Firmware Engineer (Wearables)",
+        "company": "LUNA",
+        "seniority": "mid",
+        "min_years_experience": 4,
+        "skills": [
+          {
+            "name": "Embedded Systems",
+            "required": true
+          },
+          {
+            "name": "Firmware",
+            "required": true
+          },
+          {
+            "name": "RTOS",
+            "required": true
+          },
+          {
+            "name": "C",
+            "required": true
+          },
+          {
+            "name": "BLE",
+            "required": true
+          },
+          {
+            "name": "UART",
+            "required": true
+          },
+          {
+            "name": "SPI",
+            "required": true
+          },
+          {
+            "name": "I2C",
+            "required": true
+          },
+          {
+            "name": "GPIO",
+            "required": true
+          },
+          {
+            "name": "PWM",
+            "required": true
+          },
+          {
+            "name": "JTAG",
+            "required": true
+          },
+          {
+            "name": "SWD",
+            "required": true
+          },
+          {
+            "name": "Logic Analyzer",
+            "required": true
+          },
+          {
+            "name": "Oscilloscope",
+            "required": true
+          },
+          {
+            "name": "Protocol Analyzers",
+            "required": true
+          },
+          {
+            "name": "Git",
+            "required": true
+          },
+          {
+            "name": "FreeRTOS",
+            "required": true
+          },
+          {
+            "name": "RT-Thread",
+            "required": true
+          },
+          {
+            "name": "Zephyr",
+            "required": true
+          },
+          {
+            "name": "ThreadX",
+            "required": true
+          },
+          {
+            "name": "ARM Cortex-M",
+            "required": false
+          },
+          {
+            "name": "ADC",
+            "required": false
+          },
+          {
+            "name": "PPG",
+            "required": false
+          },
+          {
+            "name": "IMU",
+            "required": false
+          },
+          {
+            "name": "ECG",
+            "required": false
+          },
+          {
+            "name": "Nordic",
+            "required": false
+          },
+          {
+            "name": "Realtek",
+            "required": false
+          },
+          {
+            "name": "SiFli",
+            "required": false
+          },
+          {
+            "name": "Ambiq",
+            "required": false
+          },
+          {
+            "name": "Dialog",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Delhi NCR",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "posting": {
+        "title": "Firmware Engineer (Wearables)",
+        "company": "LUNA",
+        "seniority": "mid",
+        "min_years_experience": 4,
+        "skills": [
+          {
+            "name": "Embedded Systems",
+            "required": true
+          },
+          {
+            "name": "Firmware",
+            "required": true
+          },
+          {
+            "name": "RTOS",
+            "required": true
+          },
+          {
+            "name": "C",
+            "required": true
+          },
+          {
+            "name": "BLE",
+            "required": true
+          },
+          {
+            "name": "UART",
+            "required": true
+          },
+          {
+            "name": "SPI",
+            "required": true
+          },
+          {
+            "name": "I2C",
+            "required": true
+          },
+          {
+            "name": "GPIO",
+            "required": true
+          },
+          {
+            "name": "PWM",
+            "required": true
+          },
+          {
+            "name": "JTAG",
+            "required": true
+          },
+          {
+            "name": "SWD",
+            "required": true
+          },
+          {
+            "name": "Logic Analyzer",
+            "required": true
+          },
+          {
+            "name": "Oscilloscope",
+            "required": true
+          },
+          {
+            "name": "Protocol Analyzers",
+            "required": true
+          },
+          {
+            "name": "Git",
+            "required": true
+          },
+          {
+            "name": "FreeRTOS",
+            "required": true
+          },
+          {
+            "name": "RT-Thread",
+            "required": true
+          },
+          {
+            "name": "Zephyr",
+            "required": true
+          },
+          {
+            "name": "ThreadX",
+            "required": true
+          },
+          {
+            "name": "ARM Cortex-M",
+            "required": false
+          },
+          {
+            "name": "ADC",
+            "required": false
+          },
+          {
+            "name": "PPG",
+            "required": false
+          },
+          {
+            "name": "IMU",
+            "required": false
+          },
+          {
+            "name": "ECG",
+            "required": false
+          },
+          {
+            "name": "Nordic",
+            "required": false
+          },
+          {
+            "name": "Realtek",
+            "required": false
+          },
+          {
+            "name": "SiFli",
+            "required": false
+          },
+          {
+            "name": "Ambiq",
+            "required": false
+          },
+          {
+            "name": "Dialog",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": "Delhi NCR",
+          "country": "India",
+          "mode": "onsite"
+        },
+        "salary_mentioned": false
+      },
+      "disagreements": 0
+    },
+    {
+      "doc_id": "jd_030",
+      "run_id": "eval-B-86ab75-jd_030",
+      "status": "valid",
+      "raw_posting": {
+        "title": "Senior Full-Stack Engineer, Server-Side Tracking (Founding Engineer)",
+        "company": "Scoreify",
+        "seniority": "senior",
+        "min_years_experience": 3,
+        "skills": [
+          {
+            "name": "Node.js",
+            "required": true
+          },
+          {
+            "name": "TypeScript",
+            "required": true
+          },
+          {
+            "name": "Meta Conversions API",
+            "required": true
+          },
+          {
+            "name": "Server-side GTM",
+            "required": true
+          },
+          {
+            "name": "Stape",
+            "required": true
+          },
+          {
+            "name": "Facebook API",
+            "required": true
+          },
+          {
+            "name": "PostgreSQL",
+            "required": true
+          },
+          {
+            "name": "Data Privacy",
+            "required": true
+          },
+          {
+            "name": "REST",
+            "required": true
+          },
+          {
+            "name": "Webhooks",
+            "required": true
+          },
+          {
+            "name": "Next.js",
+            "required": true
+          },
+          {
+            "name": "Supabase",
+            "required": true
+          },
+          {
+            "name": "Shopify",
+            "required": true
+          },
+          {
+            "name": "WooCommerce",
+            "required": true
+          },
+          {
+            "name": "GoHighLevel",
+            "required": true
+          },
+          {
+            "name": "Stripe",
+            "required": true
+          },
+          {
+            "name": "Calendly",
+            "required": true
+          },
+          {
+            "name": "Typeform",
+            "required": true
+          },
+          {
+            "name": "WordPress",
+            "required": true
+          },
+          {
+            "name": "Google Tag Manager API",
+            "required": false
+          },
+          {
+            "name": "Meta Marketing API",
+            "required": false
+          },
+          {
+            "name": "Cloudflare Workers",
+            "required": false
+          },
+          {
+            "name": "TikTok Events API",
+            "required": false
+          },
+          {
+            "name": "Google Enhanced Conversions",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": null,
+          "country": null,
+          "mode": "remote"
+        },
+        "salary_mentioned": true
+      },
+      "posting": {
+        "title": "Senior Full-Stack Engineer, Server-Side Tracking (Founding Engineer)",
+        "company": "Scoreify",
+        "seniority": "senior",
+        "min_years_experience": 3,
+        "skills": [
+          {
+            "name": "Node.js",
+            "required": true
+          },
+          {
+            "name": "TypeScript",
+            "required": true
+          },
+          {
+            "name": "Meta Conversions API",
+            "required": true
+          },
+          {
+            "name": "Server-side GTM",
+            "required": true
+          },
+          {
+            "name": "Stape",
+            "required": true
+          },
+          {
+            "name": "Facebook API",
+            "required": true
+          },
+          {
+            "name": "PostgreSQL",
+            "required": true
+          },
+          {
+            "name": "Data Privacy",
+            "required": true
+          },
+          {
+            "name": "REST APIs",
+            "required": true
+          },
+          {
+            "name": "Webhooks",
+            "required": true
+          },
+          {
+            "name": "Next.js",
+            "required": true
+          },
+          {
+            "name": "Supabase",
+            "required": true
+          },
+          {
+            "name": "Shopify",
+            "required": true
+          },
+          {
+            "name": "WooCommerce",
+            "required": true
+          },
+          {
+            "name": "GoHighLevel",
+            "required": true
+          },
+          {
+            "name": "Stripe",
+            "required": true
+          },
+          {
+            "name": "Calendly",
+            "required": true
+          },
+          {
+            "name": "Typeform",
+            "required": true
+          },
+          {
+            "name": "WordPress",
+            "required": true
+          },
+          {
+            "name": "Google Tag Manager API",
+            "required": false
+          },
+          {
+            "name": "Meta Marketing API",
+            "required": false
+          },
+          {
+            "name": "Cloudflare Workers",
+            "required": false
+          },
+          {
+            "name": "TikTok Events API",
+            "required": false
+          },
+          {
+            "name": "Google Enhanced Conversions",
+            "required": false
+          }
+        ],
+        "location": {
+          "city": null,
+          "country": null,
+          "mode": "remote"
+        },
+        "salary_mentioned": true
+      },
+      "disagreements": 0
+    }
+  ]
+}

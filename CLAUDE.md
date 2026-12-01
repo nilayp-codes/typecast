@@ -28,6 +28,7 @@ Don't assume anything. If it isn't in the docs or the code, ask.
    Never pipe test, lint or check commands through tail/head/grep; run them directly so a failing exit code stops the chain.
 4. Tick its box in `docs/TASKS.md`.
 5. Commit as `type: summary` (e.g. `feat: add schema validator`).
+   Commits carry no AI attribution: no Co-Authored-By or Claude-Session trailers.
 6. Move to the next item.
 
 - Any architecture change → update `docs/ARCHITECTURE.md` in the same commit.

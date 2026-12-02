@@ -39,7 +39,9 @@ with reasoning off, see the third finding.
   schema mode for these models, not a provider bug, and it means a cap in the schema cannot be relied on across models:
   the validator (and the retry) still has to enforce it.
 - **Through OpenRouter, Claude Haiku 5.5 reasons unless told not to.** One real call on jd_001 spent 456 of its 642
-  completion tokens on reasoning. The Qwen runs were non-thinking, so every Haiku run here uses `--reasoning off`
+  completion tokens on reasoning. A 3-call probe on jd_001 ([results/reasoning_probe.md](results/reasoning_probe.md))
+  averaged 783 output tokens with the default against 255 with reasoning off, at $0.00068 against $0.00041 per call;
+  accuracy with reasoning on was not measured. The Qwen runs were non-thinking, so every Haiku run here uses `--reasoning off`
   (it sends `reasoning: {"effort": "none"}`) for parity; the Haiku numbers are for non-thinking Haiku.
 - **Error-feedback retry fixed the small model, not the large one.**
   Setup B was 98.9% valid for the 7B but 88.9% for the 235B, which failed

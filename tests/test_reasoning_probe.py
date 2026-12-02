@@ -86,6 +86,20 @@ def test_long_provider_list_wraps_under_75() -> None:
     assert all(len(line) < 75 for line in probe.format_table(calls, "jd_001", MODEL).splitlines())
 
 
+def test_replay_prints_the_original_table_without_calling_the_model(
+    table: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    saved = tmp_path / "probe.md"
+    saved.write_text(probe.format_markdown(table, MODEL, "2026-12-02"), encoding="utf-8")
+
+    def no_call(*args: object, **kwargs: object) -> LLMResponse:
+        raise AssertionError("llm.call must not be called in replay mode")
+
+    monkeypatch.setattr(probe.llm, "call", no_call)
+    assert probe.main(["--replay", str(saved)]) == 0
+    assert capsys.readouterr().out == table
+
+
 def test_markdown_carries_date_model_and_table(table: str) -> None:
     md = probe.format_markdown(table, MODEL, "2026-12-02")
     assert md.startswith("# Reasoning probe, 2026-12-02\n")

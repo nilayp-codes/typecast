@@ -2,6 +2,7 @@
 
     uv run python scripts/reasoning_probe.py [--doc data/jds/jd_001.txt] [--model openrouter/anthropic/claude-haiku-5.5]
                                              [--pairs 3] [--max-cost 0.005] [--out results/reasoning_probe.md]
+    uv run python scripts/reasoning_probe.py --replay results/reasoning_probe.md   # reprint a saved run, no API call
 
 The prompt is the eval's own (`agent.build_messages` on the JD), in plain mode (setup B's first attempt: no schema, no
 temperature). Each pair is one call with nothing sent about reasoning (the provider default) and one with
@@ -108,14 +109,36 @@ def format_markdown(table: str, model: str, run_date: str) -> str:
             "mode, no temperature; output tokens include reasoning tokens.\n\n```\n" + table + "```\n")
 
 
+def replay_table(markdown: str) -> str:
+    """The terminal table saved by format_markdown (its fenced block). Raises ValueError when there is none."""
+    _, start, rest = markdown.partition("```\n")
+    table, end, _ = rest.partition("```\n")
+    if not (start and end):
+        raise ValueError("no fenced probe table found")
+    return table
+
+
+def replay(path: Path) -> int:
+    """Print a saved probe table: no model call, no API key."""
+    try:
+        print(replay_table(path.read_text(encoding="utf-8")), end="")
+    except (OSError, ValueError) as exc:
+        print(f"error: {path}: {exc}")
+        return 2
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Same prompt with reasoning at the default and switched off.")
+    parser.add_argument("--replay", type=Path, help="print the table saved in this results file; no model call")
     parser.add_argument("--doc", type=Path, default=DOC)
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--pairs", type=int, default=3)
     parser.add_argument("--max-cost", type=float, default=0.005)
     parser.add_argument("--out", type=Path, default=OUT_PATH)
     args = parser.parse_args(argv)
+    if args.replay:
+        return replay(args.replay)
     load_dotenv()
     try:
         calls = run_probe(args.doc.read_text(encoding="utf-8-sig"), args.model, args.pairs, args.max_cost)

@@ -2,8 +2,28 @@
 
 LLM agent that turns messy job descriptions into schema-validated, typed JSON — and measures how often that fails.
 
-**Key findings** (two Qwen models and Claude Haiku 5.5, all through OpenRouter, 30 real job descriptions; Haiku ran
-with reasoning off, see the third finding):
+[![CI](https://github.com/nilayp-codes/typecast/actions/workflows/ci.yml/badge.svg)](https://github.com/nilayp-codes/typecast/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/typecast-mcp)](https://pypi.org/project/typecast-mcp/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Valid JSON is not correct data: Qwen 7B was valid 98.9% of the time and correct 67.1%.\
+The same strict json_schema enforced a 30-item cap for Qwen and was ignored for Claude Haiku 5.5 (10 of 90 replies over it in 3 schema-mode runs, no error). Anthropic documents this.\
+No model or setup reached my 90% accuracy target; the best setup reached 86.8% end to end.
+
+<table>
+  <tr>
+    <td><img src="docs/img/strict-schema-cap.png" width="420" alt="Same strict schema, different rules: with a 30-skill cap in strict json_schema mode, Qwen3 235B went over it in 0 of 90 replies and Claude Haiku 5.5 in 10 of 90, with no error returned."></td>
+    <td><img src="docs/img/valid-vs-correct.png" width="420" alt="Valid is not correct: in strict schema mode, Qwen 2.5 7B was 98.9% valid but 67.1% correct end to end, Qwen3 235B 98.9% valid and 84.7% correct, Claude Haiku 5.5 85.6% valid and 75.7% correct; all below the 90% target."></td>
+  </tr>
+</table>
+
+**Try it:** `uvx typecast-mcp`: an MCP server that validates a job-posting JSON and returns one-line
+errors; no API key. See [Use it from an AI agent](#use-it-from-an-ai-agent-mcp-server).
+
+### Key findings
+
+Two Qwen models and Claude Haiku 5.5, all through OpenRouter, 30 real job descriptions; Haiku ran
+with reasoning off, see the third finding.
 
 - **Schema mode makes output valid, not correct.** In setup C both Qwen models
   were valid 98.9% of the time, at lower cost than retry, yet end-to-end
@@ -43,8 +63,6 @@ https://github.com/user-attachments/assets/c4a2572c-88a2-49a3-8e20-176010877154
 
 
 CLI and package name: `soa` · MCP server on PyPI: [`typecast-mcp`](https://pypi.org/project/typecast-mcp/)
-
-[![CI](https://github.com/nilayp-codes/typecast/actions/workflows/ci.yml/badge.svg)](https://github.com/nilayp-codes/typecast/actions/workflows/ci.yml)
 
 ## Results
 
@@ -204,8 +222,6 @@ of the three C runs in the main table. The aggregate over the repeats is in `res
 reports are `results/2026-11-04_*.json` (Qwen) and `results/2026-12-01_*.json` (Haiku).
 
 </details>
-
-<!-- GIF: soa extract demo -->
 
 ## How it works
 

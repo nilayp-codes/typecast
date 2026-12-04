@@ -2,11 +2,13 @@
 
 LLM agent that turns messy job descriptions into schema-validated, typed JSON — and measures how often that fails.
 
+**Names:** the repo is `typecast`, the Python package and CLI are `soa` (Structured Output Agent), and the MCP server on PyPI is [`typecast-mcp`](https://pypi.org/project/typecast-mcp/). All one project.
+
 [![CI](https://github.com/nilayp-codes/typecast/actions/workflows/ci.yml/badge.svg)](https://github.com/nilayp-codes/typecast/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/typecast-mcp)](https://pypi.org/project/typecast-mcp/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Valid JSON is not correct data: Qwen 7B was valid 98.9% of the time and correct 67.1%.\
+Valid JSON is not correct data: Qwen 7B was valid 98.9% of the time and 67.1% correct end to end.\
 The same strict json_schema enforced a 30-item cap for Qwen and was ignored for Claude Haiku 5.5 (10 of 90 replies over it in 3 schema-mode runs, no error). Anthropic documents this.\
 No model or setup reached my 90% accuracy target; the best setup reached 86.8% end to end.
 
@@ -63,8 +65,6 @@ with reasoning off, see the third finding.
 
 https://github.com/user-attachments/assets/c4a2572c-88a2-49a3-8e20-176010877154
 
-
-CLI and package name: `soa` · MCP server on PyPI: [`typecast-mcp`](https://pypi.org/project/typecast-mcp/)
 
 ## Results
 

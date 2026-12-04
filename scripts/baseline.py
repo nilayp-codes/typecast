@@ -1,6 +1,6 @@
 """Phase 2 baseline: single-shot extraction (setup A) over data/jds/*.
 
-Makes REAL API calls: a deliberate exception to RULES.md rule 14. Never prints or records API keys.
+Makes REAL API calls, unlike the tests, which never call a real model. Never prints or records API keys.
 
     uv run python scripts/baseline.py --check                 # load .env, show what is set, no API call
     uv run python scripts/baseline.py --probe [--model M]     # ONE call on jd_007; stops if it fails

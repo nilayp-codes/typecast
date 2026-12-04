@@ -7,7 +7,7 @@ MAX_INPUT_CHARS = 60
 
 
 def format_validation_errors(exc: ValidationError) -> str:
-    """One line per error: `loc: msg (got: <input, max 60 chars>)` (RULES.md rule 11)."""
+    """One line per error: `loc: msg (got: <input, max 60 chars>)`."""
     return "\n".join(_error_line(err) for err in exc.errors())
 
 
